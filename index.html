@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Algevia — The right person. The right solution.</title>
+  <title>Algevia — The right person. The right solution. A smarter choice.</title>
+  <meta name="description" content="Algevia helps you understand your options, find the right fit and make a smarter choice. Education available now: GCSE Maths and A-level Pure Maths.">
 
   <style>
     body {
@@ -164,6 +165,23 @@
         display: none;
       }
     }
+  
+    .why { grid-template-columns: repeat(4, 1fr); }
+    .status-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; margin-top:25px; }
+    .status-box { background:#eef3fa; border-radius:12px; padding:22px 25px; }
+    .status-box h3 { margin:0 0 10px; font-size:18px; }
+    .status-box ul { margin:0; padding-left:20px; }
+    .badge { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; background:#e9eef7; color:#172033; border-radius:20px; padding:4px 12px; margin-bottom:10px; }
+    .text-link { color:#172033; font-weight:700; }
+    .footer-links a { white-space:nowrap; }
+    @media (max-width: 900px) {
+      .why { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .why { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 
@@ -173,14 +191,12 @@
   <div class="logo">ALGEVIA</div>
 
   <nav>
-  <a href="index.html">Home</a>
-  <a href="education.html">Education</a>
-  <a href="trades.html">Trades</a>
-  <a href="wellness.html">Wellness</a>
-  <a href="how-it-works.html">How It Works</a>
-  <a href="provider.html">Become a Provider</a>
-  <a href="#">Sign In</a>
-</nav>
+    <a href="index.html">Home</a>
+    <a href="education.html">Education</a>
+    <a href="how-it-works.html">How It Works</a>
+    <a href="provider.html">Become a Provider</a>
+    <a href="contact.html">Contact</a>
+  </nav>
 </header>
 
 <!-- HERO -->
@@ -188,7 +204,7 @@
 
   <h1>ALGEVIA</h1>
 
-  <h2>The right person. The right solution. No more guesswork.</h2>
+  <h2>The right person. The right solution. A smarter choice.</h2>
 
   <p>
     Tell us what you need. Algevia understands your requirements,
@@ -196,20 +212,21 @@
   </p>
 
   <p>
-    From education and trades to wellness and more,
+    From education now, with trades and wellness on the way,
     Algevia brings trusted people and solutions together in one platform.
   </p>
+
+  <a href="education.html" class="button">Explore Education</a>
 
 </div>
 
 
 <!-- WHY ALGEVIA -->
-
 <section>
 
   <h2>Why Algevia is different</h2>
 
-  <div class="cards" style="grid-template-columns: repeat(4, 1fr);">
+  <div class="cards why">
 
     <div class="card">
       <h3>Understand</h3>
@@ -222,16 +239,16 @@
     <div class="card">
       <h3>Match</h3>
       <p>
-        Our intelligent matching system considers expertise,
-        budget, availability, location and your preferences.
+        Our intelligent matching system uses what we learn to suggest
+        the best fit, whether it&rsquo;s a learning path or a provider.
       </p>
     </div>
 
     <div class="card">
       <h3>Trust</h3>
       <p>
-        See relevant experience, qualifications, verification
-        and customer feedback before making your decision.
+        Understand your options, make transparent choices and see clear
+        progress, so every decision is an informed one.
       </p>
     </div>
 
@@ -263,7 +280,7 @@
     <div class="step">
       <strong>1</strong>
       <h3>Tell Us What You Need</h3>
-      <p>Describe what you're looking for in your own words.</p>
+      <p>Describe what you&rsquo;re looking for in your own words.</p>
     </div>
 
     <div class="step">
@@ -292,8 +309,8 @@
 
     <div class="step">
       <strong>6</strong>
-      <h3>Book &amp; Pay</h3>
-      <p>Arrange the service or learning experience through Algevia.</p>
+      <h3>Take the Next Step</h3>
+      <p>Subscribe, book or get in touch, depending on the service you&rsquo;ve chosen.</p>
     </div>
 
     <div class="step">
@@ -311,7 +328,7 @@
   </div>
 
   <p style="text-align:center; margin-top:35px; font-size:20px; font-weight:bold;">
-    Tell → Understand → Assess → Match → Choose → Book → Deliver → Improve
+    Tell &rarr; Understand &rarr; Assess &rarr; Match &rarr; Choose &rarr; Next Step &rarr; Deliver &rarr; Improve
   </p>
 
 </section>
@@ -323,14 +340,14 @@
   <h2>Algevia Education</h2>
 
   <p style="text-align:center; max-width:750px; margin:0 auto 30px;">
-    From 11+ to GCSE and A-Level, Algevia combines intelligent
-    independent learning with the right tutor when you need one.
+    Algevia combines intelligent independent learning with the right tutor
+    when you need one.
   </p>
 
   <div class="cards">
 
     <div class="card">
-      <h3>🎓 Learn Smarter. Achieve More.</h3>
+      <h3>🎓 Learn Smarter. Keep Improving.</h3>
       <p>
         Learn by yourself, learn with a tutor, or combine both.
         Algevia helps you understand what you know, identify what
@@ -356,94 +373,76 @@
 
   </div>
 
+  <div class="status-row">
+
+    <div class="status-box">
+      <span class="badge">Available now</span>
+      <h3>Maths</h3>
+      <ul>
+        <li>GCSE Maths: Foundation and Higher</li>
+        <li>A-level Pure Maths: Year 12 and Year 13</li>
+      </ul>
+    </div>
+
+    <div class="status-box">
+      <span class="badge">On the way</span>
+      <h3>Coming next</h3>
+      <ul>
+        <li>A-level Statistics and Mechanics</li>
+        <li>11+ Maths</li>
+        <li>More subjects</li>
+      </ul>
+      <p style="margin:12px 0 0;">
+        <a class="text-link" href="contact.html?topic=notify">Tell me when they&rsquo;re ready</a>
+      </p>
+    </div>
+
+  </div>
+
   <div style="text-align:center; margin-top:30px;">
     <a href="education.html" class="button">Explore Education</a>
   </div>
 
 </section>
 
-<!-- TRADES -->
-<section id="trades">
 
-  <h2>Algevia Trades</h2>
+<!-- COMING SOON: TRADES AND WELLNESS -->
+<section id="coming-soon">
+
+  <h2>Coming soon</h2>
 
   <p style="text-align:center; max-width:750px; margin:0 auto 30px;">
-    Find suitable independent professionals for the job you need.
-    Algevia helps you describe your requirements and identify relevant providers.
+    The same smarter way to choose, for the jobs and services beyond education.
   </p>
 
   <div class="cards">
 
     <div class="card">
-      <h3>🔧 Plumbing</h3>
-      <p>Find suitable plumbers for repairs, installations and maintenance.</p>
-    </div>
-
-    <div class="card">
-      <h3>⚡ Electrical</h3>
-      <p>Connect with suitable independent electrical professionals.</p>
-    </div>
-
-    <div class="card">
-      <h3>🛠️ Handyman</h3>
-      <p>Find help with everyday property, maintenance and repair needs.</p>
-    </div>
-
-  </div>
-
-  <div style="text-align:center; margin-top:30px;">
-    <a href="trades.html" class="button">Explore Trades</a>
-  </div>
-
-</section>
-
-
-<!-- WELLNESS -->
-<section id="wellness">
-
-  <h2>Algevia Wellness</h2>
-
-  <p style="text-align:center; max-width:750px; margin:0 auto 30px;">
-    Discover suitable independent wellness professionals and services
-    based on what you are looking for.
-  </p>
-
-  <div class="cards">
-
-    <div class="card">
-      <h3>🧘 Mind &amp; Relaxation</h3>
+      <span class="badge">Coming soon</span>
+      <h3>🔧 Algevia Trades</h3>
       <p>
-        Explore suitable professionals and services designed to support
-        relaxation, balance and wellbeing.
+        Find suitable independent professionals for the job you need,
+        from plumbing and electrical work to everyday repairs.
       </p>
+      <a class="button secondary" href="contact.html?topic=interest-trades">Register your interest</a>
     </div>
 
     <div class="card">
-      <h3>🏃 Fitness &amp; Movement</h3>
+      <span class="badge">Coming soon</span>
+      <h3>🧘 Algevia Wellness</h3>
       <p>
-        Find independent providers offering fitness, movement and
-        wellbeing services.
+        Discover suitable independent wellness professionals and services
+        based on what you are looking for.
       </p>
+      <a class="button secondary" href="contact.html?topic=interest-wellness">Register your interest</a>
     </div>
 
-    <div class="card">
-      <h3>🌿 Personal Wellness</h3>
-      <p>
-        Discover services that can support your personal wellness goals.
-      </p>
-    </div>
-
-  </div>
-
-  <div style="text-align:center; margin-top:30px;">
-    <a href="wellness.html" class="button">Explore Wellness</a>
   </div>
 
 </section>
 
 
 <!-- PROVIDERS -->
-
 <div class="cta" id="providers">
 
   <h2>Are you a great provider?</h2>
@@ -453,20 +452,7 @@
     for your expertise.
   </p>
 
-<a href="provider.html" class="button">Become a Provider</a>
-
-</div>
-
-
-<!-- FINAL CTA -->
-
-<div class="cta">
-
-  <h2>What do you need help with?</h2>
-
-<a href="education.html" class="button">Education</a>
-<a href="trades.html" class="button">Tradesperson</a>
-<a href="wellness.html" class="button">Wellness Support</a>
+  <a href="provider.html" class="button">Become a Provider</a>
 
 </div>
 
@@ -476,184 +462,20 @@
   <p><strong>ALGEVIA</strong></p>
 
   <p>
-    The right person. The right solution. No more guesswork.
+    The right person. The right solution. A smarter choice.
+  </p>
+
+  <p class="footer-links">
+    <a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
   </p>
 
   <p>
-    <a href="#">About</a>
-    <a href="#">How it works</a>
-    <a href="#">Education</a>
-    <a href="#">Trades</a>
-    <a href="#">Wellness</a>
-    <a href="#">Become a Provider</a>
-    <a href="#">Contact</a>
-  </p>
-
-  <p>
-    © 2026 Algevia. All rights reserved.
+    &copy; 2026 Algevia. All rights reserved.
   </p>
 
 </footer>
-<!-- ALGEVIA GRADE 9 CHALLENGE -->
-<section id="grade9-challenge" style="max-width:900px;margin:40px auto;padding:30px;border-radius:18px;background:#f5f7fb;font-family:Arial,sans-serif;">
-  <h2 style="margin-top:0;">🎯 Grade 9 Challenge</h2>
 
-  <p>
-    Test yourself with a GCSE Maths Higher Grade 9 challenge
-    from the Algevia Question Intelligence Bank.
-  </p>
-
-  <div id="g9-question" style="background:white;padding:24px;border-radius:14px;margin:20px 0;">
-    Loading question...
-  </div>
-
-  <label for="g9-answer"><strong>Your answer</strong></label>
-
-  <input
-    id="g9-answer"
-    type="text"
-    placeholder="Enter your answer"
-    style="width:100%;box-sizing:border-box;padding:14px;margin:10px 0 15px;border:1px solid #ccc;border-radius:8px;font-size:16px;"
-  >
-
-  <button
-    onclick="checkGrade9Answer()"
-    style="padding:14px 22px;border:0;border-radius:8px;cursor:pointer;font-weight:bold;"
-  >
-    Check Answer
-  </button>
-
-  <button
-    onclick="loadGrade9Question()"
-    style="padding:14px 22px;border:0;border-radius:8px;cursor:pointer;margin-left:8px;"
-  >
-    Try Another
-  </button>
-
-  <div id="g9-result" style="margin-top:20px;"></div>
-</section>
-
-<script>
-let grade9Questions = [];
-let currentGrade9Question = null;
-
-async function loadGrade9Question() {
-  const questionBox = document.getElementById("g9-question");
-  const resultBox = document.getElementById("g9-result");
-  const answerBox = document.getElementById("g9-answer");
-
-  resultBox.innerHTML = "";
-  answerBox.value = "";
-  questionBox.innerHTML = "Loading question...";
-
-  try {
-    const response = await fetch(
-      "data/Algevia_GCSE_Maths_Grade9_QuestionBank_v1.json"
-    );
-
-    const data = await response.json();
-
-    grade9Questions = data.questions || [];
-
-    if (grade9Questions.length === 0) {
-      throw new Error("No questions found.");
-    }
-
-    const randomIndex = Math.floor(
-      Math.random() * grade9Questions.length
-    );
-
-    currentGrade9Question = grade9Questions[randomIndex];
-
-    questionBox.innerHTML = `
-      <div style="margin-bottom:12px;">
-        <strong>GCSE Maths • Higher • Grade 9</strong>
-      </div>
-
-      <div style="margin-bottom:12px;">
-        <strong>Topic:</strong>
-        ${currentGrade9Question.topic}
-      </div>
-
-      <div style="margin-bottom:12px;">
-        <strong>Marks:</strong>
-        ${currentGrade9Question.marks}
-      </div>
-
-      <div style="margin-bottom:12px;">
-        <strong>Calculator:</strong>
-        ${currentGrade9Question.calculator ? "Allowed" : "Not allowed"}
-      </div>
-
-      <hr>
-
-      <p style="font-size:18px;line-height:1.6;">
-        ${currentGrade9Question.question}
-      </p>
-    `;
-
-  } catch (error) {
-    questionBox.innerHTML =
-      "Sorry, the question bank could not be loaded.";
-    console.error(error);
-  }
-}
-
-function normaliseAnswer(answer) {
-  return answer
-    .toLowerCase()
-    .replace(/\s+/g, "")
-    .replace(/,/g, "");
-}
-
-function checkGrade9Answer() {
-  const resultBox = document.getElementById("g9-result");
-  const studentAnswer =
-    normaliseAnswer(document.getElementById("g9-answer").value);
-
-  if (!currentGrade9Question) {
-    resultBox.innerHTML =
-      "<p>Please wait for the question to load.</p>";
-    return;
-  }
-
-  if (!studentAnswer) {
-    resultBox.innerHTML =
-      "<p>Please enter an answer first.</p>";
-    return;
-  }
-
-  const correctAnswer =
-    normaliseAnswer(currentGrade9Question.answer);
-
-  if (studentAnswer === correctAnswer) {
-    resultBox.innerHTML = `
-      <div style="padding:18px;border-radius:10px;background:#eaf8ee;">
-        <h3>✅ Correct!</h3>
-        <p>${currentGrade9Question.explanation}</p>
-        <p><strong>Ready for another challenge?</strong></p>
-      </div>
-    `;
-  } else {
-    resultBox.innerHTML = `
-      <div style="padding:18px;border-radius:10px;background:#fff4e5;">
-        <h3>Not quite.</h3>
-        <p><strong>Correct answer:</strong>
-        ${currentGrade9Question.answer}</p>
-
-        <p><strong>Explanation:</strong>
-        ${currentGrade9Question.explanation}</p>
-
-        <p><strong>Algevia tip:</strong>
-        Look carefully at the method, not just the final answer.
-        Your next version of Algevia will analyse mistakes and
-        recommend the next question.</p>
-      </div>
-    `;
-  }
-}
-
-loadGrade9Question();
-</script>
 </body>
 </html>
