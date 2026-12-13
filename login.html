@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Sign in — Algevia</title>
+
+  <style>
+    body { margin:0; font-family:Arial, sans-serif; background:#f7f9fc; color:#172033; line-height:1.6; }
+    header { background:white; padding:20px 8%; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e5e9f0; }
+    .logo { font-size:28px; font-weight:bold; letter-spacing:1px; color:#172033; text-decoration:none; }
+    nav a { margin-left:20px; text-decoration:none; color:#172033; font-size:14px; font-weight:700; }
+    main { max-width:480px; margin:40px auto; padding:0 20px; }
+    .panel { background:white; border:1px solid #e2e7ef; border-radius:14px; padding:30px; }
+    h1 { font-size:28px; margin:0 0 8px; }
+    .sub { margin:0 0 22px; color:#41506b; }
+    label { display:block; font-weight:700; margin-bottom:6px; }
+    input[type=email], input[type=text] { width:100%; box-sizing:border-box; padding:14px; font-size:16px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:14px; }
+    .button { display:block; width:100%; padding:14px; background:#172033; color:white; font-size:16px; font-weight:bold; border:none; border-radius:8px; cursor:pointer; text-align:center; text-decoration:none; box-sizing:border-box; }
+    .button:disabled { opacity:.5; cursor:not-allowed; }
+    .button.secondary { background:#e9eef7; color:#172033; margin-top:10px; }
+    .linklike { background:none; border:none; padding:0; color:#172033; font:inherit; font-weight:700; text-decoration:underline; cursor:pointer; }
+    .linklike:disabled { color:#7a869c; text-decoration:none; cursor:default; }
+    .msg { margin:14px 0 0; font-weight:bold; min-height:1.4em; }
+    .msg.error { color:#b42318; }
+    .banner { background:#fff4e5; border:1px solid #f3d9a8; border-radius:10px; padding:12px 16px; margin-bottom:18px; font-size:15px; }
+    .fine { font-size:13px; color:#4a5568; margin-top:18px; }
+    .fine a { color:#172033; }
+    .hidden { display:none; }
+    .divider { text-align:center; color:#7a869c; margin:18px 0 12px; font-size:14px; }
+    footer { text-align:center; padding:25px; font-size:14px; color:#4a5568; }
+    footer a { color:#172033; margin:0 8px; }
+    @media (max-width:600px) { nav { display:none; } }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="index.html">ALGEVIA</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="education.html">Education</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <div class="panel">
+
+    <div id="notConfigured" class="banner hidden">
+      Sign-in is not switched on yet. This page is ready and will work once the account service is connected.
+    </div>
+
+    <!-- State 1: ask for email -->
+    <div id="stepEmail">
+      <h1>Sign in to Algevia</h1>
+      <p class="sub">
+        Enter your email and we will send you a sign-in link. There is no password to remember.
+        New here? The same step creates your account.
+      </p>
+
+      <form id="emailForm" novalidate>
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+        <button class="button" id="sendBtn" type="submit">Email me a sign-in link</button>
+      </form>
+      <p class="msg" id="emailMsg" role="status"></p>
+
+      <p class="fine">
+        Accounts are for parents, guardians and adult learners. Students under 18 learn through a
+        profile set up by a parent or guardian. By continuing you agree to our
+        <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Notice</a>.
+      </p>
+    </div>
+
+    <!-- State 2: link sent -->
+    <div id="stepSent" class="hidden">
+      <h1>Check your email</h1>
+      <p class="sub">
+        If <strong id="sentTo"></strong> can be used to sign in, a link is on its way. It works once
+        and expires after about 15 minutes. Check your spam folder if you do not see it.
+      </p>
+
+      <div class="divider">Link not working? Enter the code from the email instead</div>
+      <form id="codeForm" novalidate>
+        <label for="code">6-digit code</label>
+        <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="123456">
+        <button class="button secondary" id="codeBtn" type="submit">Sign in with code</button>
+      </form>
+      <p class="msg" id="codeMsg" role="status"></p>
+
+      <p class="fine">
+        <button class="linklike" id="resendBtn" type="button" disabled>Send the email again</button>
+        &nbsp;&bull;&nbsp;
+        <button class="linklike" id="changeBtn" type="button">Use a different email</button>
+      </p>
+    </div>
+
+    <!-- State 3: already signed in -->
+    <div id="stepIn" class="hidden">
+      <h1>You are signed in</h1>
+      <p class="sub">Signed in as <strong id="whoAmI"></strong>.</p>
+      <a class="button" id="continueBtn" href="education.html">Continue</a>
+      <button class="button secondary" id="signOutBtn" type="button">Sign out</button>
+      <p class="fine">On a shared or public device, sign out when you have finished.</p>
+    </div>
+
+    <!-- State 4: finishing a link -->
+    <div id="stepWait" class="hidden">
+      <h1>Signing you in&hellip;</h1>
+      <p class="sub">One moment.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <a href="contact.html">Contact</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="terms.html">Terms</a>
+</footer>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(function () {
+  // Where to go after sign-in when no "next" page was given.
+  // Later this becomes "whos-learning.html" (the profile picker).
+  var DEFAULT_AFTER = "education.html";
+
+  // Only these pages may be used as a "next" destination (prevents open redirects).
+  var ALLOWED_NEXT = [
+    "/learn.html", "/tutor-match.html", "/combined-learning.html",
+    "/education.html", "/whos-learning.html", "/index.html"
+  ];
+
+  function safeNext(raw) {
+    try {
+      var url = new URL(raw || DEFAULT_AFTER, window.location.origin);
+      if (url.origin !== window.location.origin) return DEFAULT_AFTER;
+      if (ALLOWED_NEXT.indexOf(url.pathname) === -1) return DEFAULT_AFTER;
+      return url.pathname.replace(/^\//, "") + url.search + url.hash;
+    } catch (e) { return DEFAULT_AFTER; }
+  }
+
+  var nextPage = safeNext(new URLSearchParams(window.location.search).get("next"));
+
+  var $ = function (id) { return document.getElementById(id); };
+  var steps = ["stepEmail", "stepSent", "stepIn", "stepWait"];
+  function show(id) { steps.forEach(function (s) { $(s).classList.toggle("hidden", s !== id); }); }
+  function say(el, text, isError) { el.textContent = text; el.className = "msg" + (isError ? " error" : ""); }
+
+  var cfg = window.ALGEVIA_CONFIG || {};
+  var configured = !!(cfg.supabaseUrl && cfg.supabaseAnonKey && window.supabase);
+  var client = null;
+
+  if (!configured) {
+    $("notConfigured").classList.remove("hidden");
+    $("email").disabled = true;
+    $("sendBtn").disabled = true;
+    return;
+  }
+
+  client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+  });
+
+  var pendingEmail = "";
+  var cameFromLink = /access_token=|type=magiclink|type=signup|[?&]code=/.test(window.location.hash + window.location.search);
+
+  // An expired or already-used link comes back with an error in the address.
+  var hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  if (hashParams.get("error")) {
+    say($("emailMsg"), "That link has expired or has already been used. Please request a new one.", true);
+  }
+
+  function goNext() { window.location.replace(nextPage); }
+
+  function showSignedIn(session) {
+    $("whoAmI").textContent = session.user.email || "your account";
+    $("continueBtn").setAttribute("href", nextPage);
+    show("stepIn");
+  }
+
+  client.auth.onAuthStateChange(function (event, session) {
+    if (event === "SIGNED_IN" && session && cameFromLink) {
+      show("stepWait");
+      setTimeout(goNext, 400);
+    }
+  });
+
+  client.auth.getSession().then(function (res) {
+    var session = res && res.data && res.data.session;
+    if (session) {
+      if (cameFromLink) { show("stepWait"); setTimeout(goNext, 400); }
+      else { showSignedIn(session); }
+    }
+  });
+
+  // ---- send the link ----
+  var cooldown = 0, timer = null;
+  function startCooldown(seconds) {
+    cooldown = seconds;
+    $("resendBtn").disabled = true;
+    clearInterval(timer);
+    timer = setInterval(function () {
+      cooldown--;
+      if (cooldown <= 0) {
+        clearInterval(timer);
+        $("resendBtn").disabled = false;
+        $("resendBtn").textContent = "Send the email again";
+      } else {
+        $("resendBtn").textContent = "Send the email again (" + cooldown + "s)";
+      }
+    }, 1000);
+    $("resendBtn").textContent = "Send the email again (" + cooldown + "s)";
+  }
+
+  function sendLink(email, msgEl) {
+    $("sendBtn").disabled = true;
+    say(msgEl, "Sending…", false);
+    var redirect = window.location.origin + window.location.pathname +
+      "?next=" + encodeURIComponent(nextPage);
+    return client.auth.signInWithOtp({
+      email: email,
+      options: { emailRedirectTo: redirect, shouldCreateUser: true }
+    }).then(function (res) {
+      $("sendBtn").disabled = false;
+      if (res.error) {
+        if (res.error.status === 429) {
+          say(msgEl, "Too many requests. Please wait a few minutes and try again.", true);
+        } else {
+          say(msgEl, "We could not send the email just now. Please try again in a moment.", true);
+        }
+        return false;
+      }
+      pendingEmail = email;
+      $("sentTo").textContent = email;
+      say(msgEl, "", false);
+      show("stepSent");
+      startCooldown(60);
+      return true;
+    });
+  }
+
+  $("emailForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = $("email").value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      say($("emailMsg"), "Please enter a valid email address.", true);
+      return;
+    }
+    sendLink(email, $("emailMsg"));
+  });
+
+  $("resendBtn").addEventListener("click", function () {
+    if (!pendingEmail || cooldown > 0) return;
+    sendLink(pendingEmail, $("codeMsg"));
+  });
+
+  $("changeBtn").addEventListener("click", function () {
+    pendingEmail = "";
+    $("code").value = "";
+    say($("codeMsg"), "", false);
+    show("stepEmail");
+  });
+
+  // ---- sign in with the 6-digit code instead of the link ----
+  $("codeForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var token = $("code").value.replace(/\s+/g, "");
+    if (!/^\d{6,8}$/.test(token)) {
+      say($("codeMsg"), "Please enter the code from the email.", true);
+      return;
+    }
+    $("codeBtn").disabled = true;
+    say($("codeMsg"), "Checking…", false);
+    client.auth.verifyOtp({ email: pendingEmail, token: token, type: "email" })
+      .then(function (res) {
+        $("codeBtn").disabled = false;
+        if (res.error || !(res.data && res.data.session)) {
+          say($("codeMsg"), "That code is not right or has expired. Please check it or request a new email.", true);
+          return;
+        }
+        show("stepWait");
+        setTimeout(goNext, 300);
+      });
+  });
+
+  $("signOutBtn").addEventListener("click", function () {
+    client.auth.signOut().then(function () { show("stepEmail"); });
+  });
+})();
+</script>
+
+</body>
+</html>
