@@ -3,193 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Algevia Education</title>
+  <title>Algevia Education — Learn Smarter. Keep Improving.</title>
+  <meta name="description" content="Adaptive learning that finds what your child needs next. Tutor-style explanations and practice that moves up one topic at a time. GCSE Maths and A-level Pure Maths available now.">
 
   <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f7f9fc;
-      color: #172033;
-      line-height: 1.6;
-    }
-
-    header {
-      background: white;
-      padding: 20px 40px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #e5e7eb;
-    }
-
-    .logo {
-      font-size: 24px;
-      font-weight: bold;
-      letter-spacing: 2px;
-    }
-
-    nav a {
-      margin-left: 20px;
-      text-decoration: none;
-      color: #172033;
-      font-weight: 600;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 35px 20px;
-      background: white;
-    }
-
-    .hero h1 {
-      font-size: 44px;
-      margin-bottom: 10px;
-    }
-
-    .hero h2 {
-      font-size: 24px;
-      font-weight: normal;
-      margin-bottom: 20px;
-    }
-
-    .hero p {
-      max-width: 750px;
-      margin: 0 auto 30px;
-      font-size: 18px;
-    }
-
-    .button {
-      display: inline-block;
-      padding: 14px 24px;
-      background: #172033;
-      color: white;
-      font-family: inherit;
-      font-size: inherit;
-      text-decoration: none;
-      border-radius: 8px;
-      margin: 8px;
-      font-weight: bold;
-    }
-
-    section {
-      max-width: 1100px;
-      margin: auto;
-      padding: 25px 20px;
-    }
-
-    section h2 {
-      text-align: center;
-      font-size: 30px;
-      margin-bottom: 20px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .card {
-  background: white;
-  padding: 28px;
-  border-radius: 12px;
-  border: 1px solid #e5e7eb;
-  display: flex;
-  flex-direction: column;
-}
-
-    .card h3 {
-      font-size: 22px;
-    }
-
-    .card .button {
-  margin-top: auto;
-  align-self: center;
-}
-    .subjects {
-      text-align: center;
-      font-size: 20px;
-    }
-
-    .journey {
-      background: white;
-      border-radius: 12px;
-      padding: 30px;
-      text-align: center;
-      font-size: 20px;
-      font-weight: bold;
-    }
-
-    footer {
-      text-align: center;
-      padding: 30px;
-      background: white;
-      border-top: 1px solid #e5e7eb;
-    }
-
-    @media (max-width: 800px) {
-      header {
-        flex-direction: column;
-        gap: 15px;
-      }
-
-      nav a {
-        margin: 5px;
-        display: inline-block;
-      }
-
-      .cards {
-        grid-template-columns: 1fr;
-      }
-
-      .hero h1 {
-        font-size: 34px;
-      }
-    }
-  
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-top: 20px;
-    }
-
-    .form-grid label { display: block; }
-
-    .form-grid select {
-      width: 100%;
-      margin-top: 6px;
-      padding: 12px;
-      font-size: 16px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      background: white;
-    }
-
-    .stage-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      max-width: 1000px;
-      margin: 10px auto 0;
-    }
-
-    .stage-card {
-      background: #f8fafc;
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 18px;
-      text-align: center;
-    }
-
-    .stage-card h3 { margin: 0 0 6px; font-size: 22px; }
-    .stage-card p { margin: 0; font-size: 17px; }
-
-    .practice-actions { text-align: center; margin: 20px 0 10px; }
-
-    @media (max-width: 800px) {
-      .form-grid, .stage-grid { grid-template-columns: 1fr; }
+    body { margin:0; font-family:Arial, sans-serif; background:#f7f9fc; color:#172033; line-height:1.6; }
+    header { background:white; padding:20px 8%; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e5e9f0; }
+    .logo { font-size:28px; font-weight:bold; letter-spacing:1px; }
+    nav a { margin-left:20px; text-decoration:none; color:#172033; font-size:14px; font-weight:700; }
+    nav a.current { border-bottom:2px solid #172033; }
+    .hero { text-align:center; padding:35px 8%; background:white; }
+    .hero h1 { font-size:44px; margin:0 0 10px; }
+    .hero h2 { font-size:26px; margin:0 0 20px; }
+    .hero p { max-width:760px; margin:0 auto 20px; font-size:18px; }
+    .button { display:inline-block; padding:14px 24px; background:#172033; color:white; font-family:inherit; font-size:inherit; text-decoration:none; border-radius:8px; margin:8px 5px; font-weight:bold; border:none; cursor:pointer; }
+    .button.secondary { background:#e9eef7; color:#172033; }
+    section { max-width:1100px; margin:auto; padding:25px 20px; }
+    section h2 { text-align:center; font-size:30px; margin-bottom:20px; }
+    .lead { text-align:center; max-width:760px; margin:0 auto 25px; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; }
+    .card { background:white; padding:26px; border-radius:12px; border:1px solid #e2e7ef; display:flex; flex-direction:column; }
+    .card h3 { font-size:21px; margin-top:0; }
+    .card .button { margin-top:auto; align-self:center; }
+    .stage-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; max-width:1000px; margin:25px auto 0; }
+    .stage-card { background:#f8fafc; border:1px solid #e2e7ef; border-radius:12px; padding:18px; text-align:center; }
+    .stage-card h3 { margin:0 0 6px; font-size:22px; }
+    .stage-card p { margin:4px 0; font-size:16px; }
+    .badge { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; border-radius:20px; padding:3px 12px; margin-bottom:8px; background:#e9eef7; color:#172033; }
+    .badge.now { background:#172033; color:white; }
+    .form-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:20px; }
+    .form-grid label { display:block; }
+    .form-grid select { width:100%; margin-top:6px; padding:12px; font-size:16px; border:1px solid #cbd5e1; border-radius:8px; background:white; }
+    .note { text-align:center; font-size:14px; color:#4a5568; }
+    .features { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; margin-top:10px; }
+    .feature { background:#eef3fa; border-radius:10px; padding:16px 20px; }
+    .feature strong { display:block; margin-bottom:4px; }
+    .price { font-size:34px; font-weight:bold; margin:6px 0; }
+    .price small { font-size:16px; font-weight:normal; }
+    .journey { background:white; border-radius:12px; padding:30px; text-align:center; font-size:20px; font-weight:bold; border:1px solid #e2e7ef; }
+    .cta-row { text-align:center; margin-top:20px; }
+    footer { background:#172033; color:white; padding:35px 8%; text-align:center; }
+    footer a { color:white; margin:0 10px; text-decoration:none; font-size:14px; }
+    @media (max-width:800px) {
+      header { flex-direction:column; gap:12px; }
+      nav a { margin:4px 8px; display:inline-block; }
+      .stage-grid, .form-grid { grid-template-columns:1fr; }
+      .hero h1 { font-size:34px; }
     }
   </style>
 </head>
@@ -198,51 +57,48 @@
 
 <header>
   <div class="logo">ALGEVIA</div>
-
   <nav>
     <a href="index.html">Home</a>
-    <a href="education.html">Education</a>
-    <a href="trades.html">Trades</a>
-    <a href="wellness.html">Wellness</a>
+    <a href="education.html" class="current">Education</a>
     <a href="how-it-works.html">How It Works</a>
     <a href="provider.html">Become a Provider</a>
+    <a href="contact.html">Contact</a>
   </nav>
 </header>
 
 <!-- 1. Introduction -->
 <div class="hero">
-
   <h1>Algevia Education</h1>
+  <h2>Learn Smarter. Keep Improving.</h2>
 
-  <h2><strong>Learn Smarter. Achieve More.</strong></h2>
-
-  <p>
-    Your AI learning companion, with the right tutor when you need one.
-  </p>
+  <p>Your AI learning companion, with the right tutor when you need one.</p>
 
   <p>
-    From <strong>11+ to GCSE and A-Level</strong>, Algevia helps students
-    understand what they know, identify what they need to improve and
-    practise intelligently.<br>
+    Adaptive learning that finds what your child needs next. Tutor-style
+    explanations, and practice that moves up one topic at a time.
     Learn independently with AI, work with a tutor, or combine both.
-    Your learning journey can adapt as you progress.
   </p>
 
   <div class="stage-grid">
     <div class="stage-card">
-      <h3>11+</h3>
-      <p>Maths</p>
-    </div>
-    <div class="stage-card">
       <h3>GCSE</h3>
-      <p>Maths &bull; Physics &bull; Chemistry</p>
+      <span class="badge now">Available now</span>
+      <p><strong>Maths</strong> &bull; Foundation and Higher</p>
+      <p>Physics &bull; Chemistry <span class="badge">Coming soon</span></p>
     </div>
     <div class="stage-card">
       <h3>A-Level</h3>
-      <p>Maths &bull; Physics &bull; Chemistry</p>
+      <span class="badge now">Available now</span>
+      <p><strong>Pure Maths</strong> &bull; Year 12 and Year 13</p>
+      <p>Statistics &bull; Mechanics &bull; Physics &bull; Chemistry <span class="badge">Coming soon</span></p>
+    </div>
+    <div class="stage-card">
+      <h3>11+</h3>
+      <span class="badge">Coming soon</span>
+      <p>Maths</p>
+      <p><a href="contact.html?topic=notify">Tell me when it&rsquo;s ready</a></p>
     </div>
   </div>
-
 </div>
 
 <!-- 2. Free Diagnostic -->
@@ -255,8 +111,9 @@
     <h3>Find out where you are now and what you should work on next.</h3>
 
     <p>
-      Algevia's diagnostic helps identify your strengths, weaknesses
-      and areas that need more practice.
+      Algevia&rsquo;s diagnostic helps identify your strengths, weaknesses
+      and areas that need more practice. It is free, and you can see your
+      score without signing in.
     </p>
 
     <div class="form-grid">
@@ -265,9 +122,9 @@
         <strong>Stage</strong>
         <select id="stageSelect">
           <option value="">Select stage</option>
-          <option value="11+">11+</option>
           <option value="GCSE">GCSE</option>
           <option value="A-Level">A-Level</option>
+          <option value="11+" disabled>11+ (coming soon)</option>
         </select>
       </label>
 
@@ -284,7 +141,7 @@
           <option value="">Select exam board</option>
           <option value="AQA">AQA</option>
           <option value="Edexcel">Pearson Edexcel</option>
-          <option value="OCR">OCR</option>
+          <option value="OCR">OCR (including MEI)</option>
           <option value="Other">Other / Not sure</option>
         </select>
       </label>
@@ -315,18 +172,232 @@
     </div>
 
     <div style="text-align:center; margin-top:25px;">
-      <button class="button" id="startDiagnostic">
-        Start Free Diagnostic
-      </button>
+      <button class="button" id="startDiagnostic">Start Free Diagnostic</button>
     </div>
 
     <p id="diagnosticMessage" style="text-align:center; font-weight:bold;"></p>
+
+    <p class="note">
+      One free diagnostic per student, stage and subject. Saving the full report
+      and moving on to learning or tutor matching needs an account.
+    </p>
 
   </div>
 
 </section>
 
+<!-- 3. How do you want to learn? -->
+<section id="learn">
+
+  <h2>How do you want to learn?</h2>
+
+  <p class="lead">
+    Choose the approach that works best for you. You can change it as your
+    learning needs develop. Sign in to begin.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>&#128218; Start AI Learning</h3>
+      <p>Your AI learning companion. Work through mixed topics and lessons with tutor-style explanations, hints and worked examples.</p>
+      <a class="button" href="login.html?next=learn.html">Start AI Learning &rarr;</a>
+    </div>
+
+    <div class="card">
+      <h3>&#128104;&#8205;&#127979; Match My Tutor</h3>
+      <p>Get guidance on the kind of tutor that suits your needs, then search independent tutors by stage, budget, location, and online or in person.</p>
+      <a class="button" href="login.html?next=tutor-match.html">Match My Tutor &rarr;</a>
+    </div>
+
+    <div class="card">
+      <h3>&#128279; Learn with Both</h3>
+      <p>Combine AI-powered independent learning with a human tutor, using the same learning profile for both.</p>
+      <a class="button" href="login.html?next=combined-learning.html">Learn with Both &rarr;</a>
+    </div>
+
+    <div class="card">
+      <h3>&#128221; Build a Practice Paper</h3>
+      <p>A timed, exam-style paper with marks. Your next papers give more weight to the topics you find hardest.</p>
+      <a class="button" href="login.html?next=learn.html%23choose">Build a Practice Paper &rarr;</a>
+    </div>
+
+    <div class="card">
+      <h3>&#127919; Let Algevia Choose</h3>
+      <p>Starts from your diagnostic and begins with your weakest topic. Each topic moves up a grade as you succeed.</p>
+      <a class="button" href="login.html?next=learn.html%3Fmode%3Dauto">Let Algevia Choose &rarr;</a>
+    </div>
+
+  </div>
+
+  <p class="note" style="margin-top:20px;">
+    AI Learning, Practice Papers and Let Algevia Choose need an active subscription.
+    Match My Tutor needs a free account.
+  </p>
+
+</section>
+
+<!-- 4. What is inside -->
+<section id="inside">
+
+  <h2>Inside the learning page</h2>
+
+  <p class="lead">What each mode does, and the features you can use along the way.</p>
+
+  <div class="features">
+    <div class="feature"><strong>Mixed practice</strong>Questions from across your course, mixed so you practise choosing the method, not just repeating one.</div>
+    <div class="feature"><strong>Lessons and worked examples</strong>Step-by-step teaching you can pause and continue at your own pace.</div>
+    <div class="feature"><strong>Hints and retries</strong>A wrong answer gets a hint and another go before the full working is shown.</div>
+    <div class="feature"><strong>Ask the tutor</strong>Ask a question in your own words and get a tutor-style explanation.</div>
+    <div class="feature"><strong>Practice papers</strong>Timed, exam-style papers of 20, 40 or 80 marks, with calculator and non-calculator options.</div>
+    <div class="feature"><strong>Extra questions</strong>Ask for more questions on a topic when you want extra practice. These are limited each day and do not count towards your progress.</div>
+    <div class="feature"><strong>Grade progression by topic</strong>Each topic has its own working grade, and it moves up automatically as you succeed.</div>
+    <div class="feature"><strong>Progress for parents</strong>A simple view of progress by topic for each child.</div>
+  </div>
+
+</section>
+
+<!-- 5. Intelligent Practice -->
+<section>
+
+  <h2>Intelligent Practice</h2>
+
+  <div class="card">
+
+    <h3>Don&rsquo;t just practise more. Practise smarter.</h3>
+
+    <p>
+      Algevia uses your learning profile, previous performance and areas
+      for improvement to help make practice more purposeful.
+    </p>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>&#129504; Adaptive learning</h3>
+        <p>Finds what your child needs next, based on what they understand and where they need more practice.</p>
+      </div>
+
+      <div class="card">
+        <h3>&#128172; Tutor-style explanations</h3>
+        <p>Clear, step-by-step explanations that pause between steps, so nothing is rushed.</p>
+      </div>
+
+      <div class="card">
+        <h3>&#128200; One topic at a time</h3>
+        <p>Practice that moves up one topic at a time, so progress is steady and easy to see.</p>
+      </div>
+
+    </div>
+
+    <p style="text-align:center; font-weight:bold; margin-bottom:0;">
+      The system uses your diagnostic and learning history to choose appropriate practice.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- 6. Challenges -->
+<section id="challenge">
+
+  <h2>Take the Challenge</h2>
+
+  <p class="lead">Test yourself with a free challenge question. No sign-in needed.</p>
+
+  <div class="cards">
+
+    <div class="card" style="grid-column: span 2;">
+      <span class="badge now">Available now</span>
+      <h3>&#127919; GCSE Maths Grade 9 Challenge</h3>
+
+      <div id="g9-question" style="background:#f5f7fb;padding:20px;border-radius:10px;margin:10px 0 15px;">
+        Loading question...
+      </div>
+
+      <label for="g9-answer"><strong>Your answer</strong></label>
+      <input id="g9-answer" type="text" placeholder="Enter your answer"
+        style="width:100%;box-sizing:border-box;padding:14px;margin:8px 0 12px;border:1px solid #ccc;border-radius:8px;font-size:16px;">
+
+      <div>
+        <button class="button" type="button" onclick="checkGrade9Answer()">Check Answer</button>
+        <button class="button secondary" type="button" onclick="loadGrade9Question()">Try Another</button>
+      </div>
+
+      <div id="g9-result" style="margin-top:15px;"></div>
+    </div>
+
+    <div class="card">
+      <span class="badge">Coming soon</span>
+      <h3>A-Level Challenge</h3>
+      <p>A challenge for A-level Pure Maths students.</p>
+      <p style="margin-bottom:0;">
+        <strong>11+ Challenge</strong> <span class="badge">Coming soon</span>
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 7. Pricing -->
+<section id="pricing">
+
+  <h2>Simple pricing</h2>
+
+  <p class="lead">One price per student, stage and subject. GCSE covers both Foundation and Higher.</p>
+
+  <div class="cards">
+
+    <div class="card">
+      <span class="badge now">Launch offer</span>
+      <h3>3-month pass</h3>
+      <div class="price">&pound;15 <small>for 3 months</small></div>
+      <p>Paid upfront as a single payment. It ends on its own, with no automatic renewal, and we remind you a month before it finishes. The offer may be withdrawn at any time.</p>
+    </div>
+
+    <div class="card">
+      <h3>Monthly</h3>
+      <div class="price">&pound;5.99 <small>per month</small></div>
+      <p>Cancel at any time. Access continues to the end of the period you have paid for. No refunds for unused time.</p>
+    </div>
+
+  </div>
+
+  <p class="note" style="margin-top:18px;">
+    Match My Tutor needs a free account. Tutors are independent and found through partner marketplaces.
+  </p>
+
+</section>
+
+<!-- 8. Learning journey -->
+<section>
+
+  <h2>Your Learning Journey</h2>
+
+  <div class="journey">
+    Diagnose &rarr; Learn &rarr; Practise &rarr; Analyse &rarr; Adapt &rarr; Improve
+  </div>
+
+  <div class="cta-row">
+    <a class="button" href="#diagnostic">Start Free Diagnostic</a>
+  </div>
+
+</section>
+
+<footer>
+  <p><strong>ALGEVIA</strong></p>
+  <p>The right person. The right solution. A smarter choice.</p>
+  <p>
+    <a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+  </p>
+  <p>&copy; 2026 Algevia. All rights reserved.</p>
+</footer>
+
 <script>
+  // ---------- Diagnostic selector ----------
   const stageSelect = document.getElementById("stageSelect");
   const subjectSelect = document.getElementById("subjectSelect");
   const examBoardSelect = document.getElementById("examBoardSelect");
@@ -337,71 +408,33 @@
   const startDiagnostic = document.getElementById("startDiagnostic");
   const diagnosticMessage = document.getElementById("diagnosticMessage");
 
-  function updateDiagnosticOptions() {
+  const SUBJECTS_HTML =
+    '<option value="Maths">Maths</option>' +
+    '<option value="Physics" disabled>Physics (coming soon)</option>' +
+    '<option value="Chemistry" disabled>Chemistry (coming soon)</option>';
 
+  function updateDiagnosticOptions() {
     const stage = stageSelect.value;
 
-    subjectSelect.innerHTML =
-      '<option value="">Select subject</option>';
+    subjectSelect.innerHTML = '<option value="">Select subject</option>';
+    currentGradeSelect.innerHTML = '<option value="">Select current grade / level</option>';
+    targetGradeSelect.innerHTML = '<option value="">Select target grade</option>';
 
-    currentGradeSelect.innerHTML =
-      '<option value="">Select current grade / level</option>';
-
-    targetGradeSelect.innerHTML =
-      '<option value="">Select target grade</option>';
-
-    if (stage === "11+") {
-
-      subjectSelect.innerHTML +=
-        '<option value="Maths">Maths</option>';
-
-      currentGradeSelect.innerHTML +=
-        '<option value="Developing">Developing</option>' +
-        '<option value="Secure">Secure</option>' +
-        '<option value="Strong">Strong</option>';
-
-      targetGradeSelect.innerHTML +=
-        '<option value="11+ Ready">11+ Ready</option>' +
-        '<option value="Highly Competitive">Highly Competitive</option>';
-
-      tierField.style.display = "none";
-      examBoardSelect.parentElement.style.display = "none";
-
-    } else if (stage === "GCSE") {
-
-      subjectSelect.innerHTML +=
-        '<option value="Maths">Maths</option>' +
-        '<option value="Physics">Physics</option>' +
-        '<option value="Chemistry">Chemistry</option>';
-
+    if (stage === "GCSE") {
+      subjectSelect.innerHTML += SUBJECTS_HTML;
       for (let grade = 1; grade <= 9; grade++) {
-        currentGradeSelect.innerHTML +=
-          '<option value="' + grade + '">Grade ' + grade + '</option>';
-
-        targetGradeSelect.innerHTML +=
-          '<option value="' + grade + '">Grade ' + grade + '</option>';
+        currentGradeSelect.innerHTML += '<option value="' + grade + '">Grade ' + grade + '</option>';
+        targetGradeSelect.innerHTML += '<option value="' + grade + '">Grade ' + grade + '</option>';
       }
-
       tierField.style.display = "block";
       examBoardSelect.parentElement.style.display = "block";
 
     } else if (stage === "A-Level") {
-
-      subjectSelect.innerHTML +=
-        '<option value="Maths">Maths</option>' +
-        '<option value="Physics">Physics</option>' +
-        '<option value="Chemistry">Chemistry</option>';
-
-      const grades = ["E", "D", "C", "B", "A", "A*"];
-
-      grades.forEach(function(grade) {
-        currentGradeSelect.innerHTML +=
-          '<option value="' + grade + '">Grade ' + grade + '</option>';
-
-        targetGradeSelect.innerHTML +=
-          '<option value="' + grade + '">Grade ' + grade + '</option>';
+      subjectSelect.innerHTML += SUBJECTS_HTML.replace('Maths</option>', 'Pure Maths</option>');
+      ["E", "D", "C", "B", "A", "A*"].forEach(function(grade) {
+        currentGradeSelect.innerHTML += '<option value="' + grade + '">Grade ' + grade + '</option>';
+        targetGradeSelect.innerHTML += '<option value="' + grade + '">Grade ' + grade + '</option>';
       });
-
       tierField.style.display = "none";
       examBoardSelect.parentElement.style.display = "block";
     }
@@ -410,7 +443,6 @@
   // GCSE tiers: Foundation covers grades 1-5, Higher covers grades 4-9.
   function restrictGradesToTier() {
     if (stageSelect.value !== "GCSE") return;
-
     const tier = tierSelect.value;
     const min = tier === "Higher" ? 4 : 1;
     const max = tier === "Foundation" ? 5 : 9;
@@ -420,11 +452,8 @@
         const grade = parseInt(option.value, 10);
         option.disabled = Number.isFinite(grade) && (grade < min || grade > max);
       });
-
       const chosen = parseInt(select.value, 10);
-      if (Number.isFinite(chosen) && (chosen < min || chosen > max)) {
-        select.value = "";
-      }
+      if (Number.isFinite(chosen) && (chosen < min || chosen > max)) select.value = "";
     });
   }
 
@@ -432,176 +461,127 @@
     updateDiagnosticOptions();
     restrictGradesToTier();
   });
-
   tierSelect.addEventListener("change", restrictGradesToTier);
 
   startDiagnostic.addEventListener("click", function() {
+    if (!stageSelect.value || !subjectSelect.value ||
+        !currentGradeSelect.value || !targetGradeSelect.value) {
+      diagnosticMessage.textContent = "Please complete the required selections before starting.";
+      return;
+    }
 
-  if (!stageSelect.value ||
-      !subjectSelect.value ||
-      !currentGradeSelect.value ||
-      !targetGradeSelect.value) {
-
-    diagnosticMessage.textContent =
-      "Please complete the required selections before starting.";
-
-    return;
-  }
-
-  if (stageSelect.value === "GCSE") {
     if (!examBoardSelect.value) {
-      diagnosticMessage.textContent =
-        "Please choose your exam board (choose Other / Not sure if you do not know).";
+      diagnosticMessage.textContent = "Please choose your exam board (choose Other / Not sure if you do not know).";
       return;
     }
 
-    if (!tierSelect.value) {
-      diagnosticMessage.textContent =
-        "Please choose your GCSE tier (Foundation or Higher).";
-      return;
+    if (stageSelect.value === "GCSE") {
+      if (!tierSelect.value) {
+        diagnosticMessage.textContent = "Please choose your GCSE tier (Foundation or Higher).";
+        return;
+      }
+      const current = parseInt(currentGradeSelect.value, 10);
+      const target = parseInt(targetGradeSelect.value, 10);
+      const min = tierSelect.value === "Higher" ? 4 : 1;
+      const max = tierSelect.value === "Foundation" ? 5 : 9;
+
+      if (current < min || current > max || target < min || target > max) {
+        diagnosticMessage.textContent =
+          "For GCSE " + tierSelect.value + ", grades must be between " + min + " and " + max + ".";
+        return;
+      }
+      if (target < current) {
+        diagnosticMessage.textContent = "Your target grade must be the same as or higher than your current grade.";
+        return;
+      }
     }
 
-    const current = parseInt(currentGradeSelect.value, 10);
-    const target = parseInt(targetGradeSelect.value, 10);
-    const min = tierSelect.value === "Higher" ? 4 : 1;
-    const max = tierSelect.value === "Foundation" ? 5 : 9;
+    diagnosticMessage.textContent = "";
 
-    if (current < min || current > max || target < min || target > max) {
-      diagnosticMessage.textContent =
-        "For GCSE " + tierSelect.value + ", grades must be between " +
-        min + " and " + max + ".";
-      return;
-    }
+    const params = new URLSearchParams({
+      stage: stageSelect.value,
+      subject: subjectSelect.value,
+      examBoard: examBoardSelect.value,
+      currentGrade: currentGradeSelect.value,
+      targetGrade: targetGradeSelect.value,
+      tier: tierSelect.value
+    });
 
-    if (target < current) {
-      diagnosticMessage.textContent =
-        "Your target grade must be the same as or higher than your current grade.";
-      return;
-    }
-  }
-
-  diagnosticMessage.textContent = "";
-
-  const params = new URLSearchParams({
-    stage: stageSelect.value,
-    subject: subjectSelect.value,
-    examBoard: examBoardSelect.value,
-    currentGrade: currentGradeSelect.value,
-    targetGrade: targetGradeSelect.value,
-    tier: tierSelect.value
+    window.location.href = "diagnostic.html?" + params.toString();
   });
 
-  window.location.href =
-    "diagnostic.html?" + params.toString();
-
-});
-
   updateDiagnosticOptions();
+
+  // ---------- Grade 9 Challenge (moved from the home page) ----------
+  let currentGrade9Question = null;
+
+  async function loadGrade9Question() {
+    const questionBox = document.getElementById("g9-question");
+    const resultBox = document.getElementById("g9-result");
+    const answerBox = document.getElementById("g9-answer");
+
+    resultBox.innerHTML = "";
+    answerBox.value = "";
+    questionBox.innerHTML = "Loading question...";
+
+    try {
+      const response = await fetch("data/Algevia_GCSE_Maths_Grade9_QuestionBank_v1.json");
+      const data = await response.json();
+      const questions = data.questions || [];
+      if (questions.length === 0) throw new Error("No questions found.");
+
+      currentGrade9Question = questions[Math.floor(Math.random() * questions.length)];
+
+      questionBox.innerHTML =
+        '<div style="margin-bottom:10px;"><strong>GCSE Maths &bull; Higher &bull; Grade 9</strong></div>' +
+        '<div><strong>Topic:</strong> ' + currentGrade9Question.topic + '</div>' +
+        '<div><strong>Marks:</strong> ' + currentGrade9Question.marks + '</div>' +
+        '<div style="margin-bottom:10px;"><strong>Calculator:</strong> ' +
+          (currentGrade9Question.calculator ? "Allowed" : "Not allowed") + '</div>' +
+        '<hr><p style="font-size:18px;line-height:1.6;margin-bottom:0;">' +
+          currentGrade9Question.question + '</p>';
+    } catch (error) {
+      questionBox.innerHTML = "Sorry, the question bank could not be loaded.";
+      console.error(error);
+    }
+  }
+
+  function normaliseAnswer(answer) {
+    return String(answer).toLowerCase().replace(/\s+/g, "").replace(/,/g, "");
+  }
+
+  function checkGrade9Answer() {
+    const resultBox = document.getElementById("g9-result");
+    const studentAnswer = normaliseAnswer(document.getElementById("g9-answer").value);
+
+    if (!currentGrade9Question) {
+      resultBox.innerHTML = "<p>Please wait for the question to load.</p>";
+      return;
+    }
+    if (!studentAnswer) {
+      resultBox.innerHTML = "<p>Please enter an answer first.</p>";
+      return;
+    }
+
+    if (studentAnswer === normaliseAnswer(currentGrade9Question.answer)) {
+      resultBox.innerHTML =
+        '<div style="padding:18px;border-radius:10px;background:#eaf8ee;">' +
+        '<h3 style="margin-top:0;">&#9989; Correct!</h3>' +
+        '<p>' + currentGrade9Question.explanation + '</p>' +
+        '<p style="margin-bottom:0;"><strong>Ready for another challenge?</strong></p></div>';
+    } else {
+      resultBox.innerHTML =
+        '<div style="padding:18px;border-radius:10px;background:#fff4e5;">' +
+        '<h3 style="margin-top:0;">Not quite.</h3>' +
+        '<p><strong>Correct answer:</strong> ' + currentGrade9Question.answer + '</p>' +
+        '<p><strong>Explanation:</strong> ' + currentGrade9Question.explanation + '</p>' +
+        '<p style="margin-bottom:0;"><strong>Algevia tip:</strong> Look carefully at the method, ' +
+        'not just the final answer.</p></div>';
+    }
+  }
+
+  loadGrade9Question();
 </script>
-
-<!-- 3. How do you want to learn? -->
-<section>
-
-  <h2>How do you want to learn?</h2>
-
-  <p style="text-align:center;">
-    Choose the learning approach that works best for you.
-    You can change your approach as your learning needs develop.
-  </p>
-
-  <div class="cards">
-
-    <div class="card">
-      <h3>&#128218; Learn by Yourself</h3>
-      <p>Your AI learning companion. Ask questions, get explanations and hints, work through examples and practise problems.</p>
-      <a class="button" href="learn.html">Start AI Learning &rarr;</a>
-    </div>
-
-    <div class="card">
-      <h3>&#128104;&#8205;&#127979; Match My Tutor</h3>
-      <p>Find a suitable independent tutor based on your needs, goals and learning profile.</p>
-      <a class="button" href="tutor-match.html">Match My Tutor &rarr;</a>
-    </div>
-
-    <div class="card">
-      <h3>&#128279; Learn with Both</h3>
-      <p>Combine AI-powered independent learning with a human tutor.</p>
-      <a class="button" href="combined-learning.html">Learn with Both &rarr;</a>
-    </div>
-
-  </div>
-
-</section>
-
-<!-- 4. Intelligent Practice -->
-<section>
-
-  <h2>Intelligent Practice</h2>
-
-  <div class="card">
-
-    <h3>Don't just practise more. Practise smarter.</h3>
-
-    <p>
-      Algevia uses your learning profile, previous performance and
-      areas for improvement to help make practice more purposeful.
-    </p>
-
-    <div class="cards">
-
-      <div class="card">
-        <h3>&#127919; Personalised Practice</h3>
-        <p>Focus on the topics and skills that matter most to your progress.</p>
-      </div>
-
-      <div class="card">
-        <h3>&#129504; Adaptive Questions</h3>
-        <p>Questions adapt as Algevia learns what you understand and where you need more practice.</p>
-      </div>
-
-      <div class="card">
-        <h3>&#128221; Practice Papers</h3>
-        <p>Build targeted practice or allow Algevia to recommend what you should practise next.</p>
-      </div>
-
-    </div>
-
-    <div class="practice-actions">
-      <a class="button" href="learn.html#choose">Build a Practice Paper</a>
-      <a class="button" href="learn.html">Let Algevia Choose</a>
-    </div>
-
-    <p style="text-align:center; font-weight:bold;">
-      The system uses your diagnostic and learning history to choose appropriate practice.
-    </p>
-
-  </div>
-
-</section>
-
-<!-- 5. Learning journey -->
-<section>
-
-  <h2>Your Learning Journey</h2>
-
-  <div class="card">
-
-    <p>
-      Algevia brings your diagnostic, learning, practice and progress
-      together so your learning can adapt as you improve.
-    </p>
-
-    <div class="journey">
-      Diagnose &rarr; Learn &rarr; Practise &rarr; Analyse &rarr; Adapt &rarr; Improve
-    </div>
-
-  </div>
-
-</section>
-
-<footer>
-  <p>&copy; Algevia &mdash; The right person. The right solution.</p>
-</footer>
 
 </body>
 </html>
