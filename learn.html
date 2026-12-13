@@ -1193,18 +1193,18 @@ window.hint=function(){
 };
 function selTopic(q){let v='';try{v=el('skill').value||''}catch(e){}return v||(q&&q.topic)||'';}
 function selArea(q){let v='';try{v=el('skill').value?el('topic').value:''}catch(e){}return v||(q&&q.area)||'';}
-function lessonFor(q){return q&&lessons[selTopic(q)]||null;}
+function lessonFor(q){if(!q)return null;if(isAL())return lessons[q.subtopic]||null;return lessons[selTopic(q)]||null;}
 function renderLesson(q){
  const L=lessonFor(q),box=el('lessonCard');if(!box)return;
  if(!L){box.innerHTML='';return;}
  const li=a=>'<ul style="margin:4px 0 0 18px;padding:0">'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
  const ol=a=>'<ol style="margin:4px 0 0 18px;padding:0">'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>';
- box.innerHTML='<div class="topicIntro" style="border-left-color:#0a9b69"><b>The idea</b><br>'+esc(L.concept)+'<div style="margin-top:8px"><b>Rules and formulas</b>'+li(L.rules)+'</div><div style="margin-top:8px"><b>The method</b>'+ol(L.method)+'</div><div style="margin-top:8px"><b>Watch out for</b>'+li(L.mistakes)+'</div></div>';
+ box.innerHTML='<div class="topicIntro" style="border-left-color:#0a9b69">'+(isAL()&&q.subtopic?'<div style="font-weight:700;margin-bottom:6px">Lesson: '+esc(q.subtopic)+'</div>':'')+'<b>The idea</b><br>'+esc(L.concept)+(L.when?'<div style="margin-top:8px"><b>When to use it</b><br>'+esc(L.when)+'</div>':'')+'<div style="margin-top:8px"><b>Rules and formulas</b>'+li(L.rules)+'</div><div style="margin-top:8px"><b>The method</b>'+ol(L.method)+'</div><div style="margin-top:8px"><b>Watch out for</b>'+li(L.mistakes)+'</div></div>';
 }
 window.hearLesson=function(){
  if(!active)return;const L=lessonFor(active);if(!L)return;
  renderLesson(active);
- const sp=[{speech:L.concept,math:'',why:'',raw:true}];
+ const sp=[{speech:(isAL()&&active.subtopic?'Let us learn about '+active.subtopic+'. ':'')+L.concept+(L.when?' '+L.when:''),math:'',why:'',raw:true}];
  sp.push({speech:'Here are the key rules. '+L.rules.join(' '),math:L.rules.join('\n'),why:'',raw:true});
  sp.push({speech:'The method has '+L.method.length+' steps. '+L.method.map((m,i)=>'Step '+(i+1)+'. '+m).join(' '),math:L.method.map((m,i)=>(i+1)+'. '+m).join('\n'),why:'',raw:true});
  sp.push({speech:'Two common mistakes. '+L.mistakes.join(' '),math:'',why:'',raw:true});
@@ -1407,7 +1407,7 @@ function syncProof(){
   data.questions.forEach(q=>{if(q.id==='V57-compound_probability_independent-02'){['prompt','worked_solution'].forEach(f=>{if(typeof q[f]==='string')q[f]=q[f].replace(/two reds/g,'two pinks').replace(/\bred\b/g,'pink');});}});
  {const seenP=new Set();bank=data.questions.filter(q=>q.id&&q.area&&q.topic&&q.skill_id&&q.prompt&&q.answer&&fits(q)).filter(q=>{const k=q.prompt.replace(/\s+/g,' ').trim()+'|'+q.answer;if(seenP.has(k))return false;seenP.add(k);return true;});}
   examples=(data.worked_examples||[]).filter(q=>q.skill_id&&q.prompt&&fits(q));
-  try{const lr=await fetch('algevia_lessons_v1.json');if(lr.ok)lessons=await lr.json();}catch(e){lessons={};}
+  try{const lr=await fetch(isAL()?'algevia_alevel_lessons_v1.json':'algevia_lessons_v1.json');if(lr.ok)lessons=await lr.json();}catch(e){lessons={};}
   bankAll=bank;try{paper=localStorage.getItem('algevia_paper')||'';}catch(e){}
   if(paper){bank=bankAll.filter(paperOK);el('paperSel').value=paper;}
   engine=new AlgeviaAdaptive.AdaptiveEngine(bank,grades());
