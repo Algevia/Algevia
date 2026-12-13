@@ -337,9 +337,10 @@
   ]
  },
  "Complete the square": {
-  "concept": "Completing the square rewrites a quadratic as a perfect square plus a constant. This shows the turning point and the lowest or highest value straight away.",
+  "concept": "Completing the square rewrites a quadratic as a perfect square plus a constant. It works because of how a bracket expands: (x + p)² = x² + 2px + p². The middle term is 2p times x, so to match x² + 4x we need 2p = 4, which is why we HALVE the coefficient of x and get p = 2. Then (x + 2)² = x² + 4x + 4 has an extra 4, so we subtract it: x² + 4x = (x + 2)² - 4. This form shows the turning point and the smallest or largest value straight away.",
   "when": "Use it when asked to write x² + bx + c in the form (x + p)² + q, or to find a turning point.",
   "rules": [
+   "Why halve? (x + p)² = x² + 2px + p², so the number in front of x is 2p, and p is half of it.",
    "x² + bx + c = (x + b/2)² + c - (b/2)².",
    "For ax² + bx + c, take out a from the first two terms first.",
    "In a(x + p)² + q the turning point is (-p, q)."
@@ -1051,7 +1052,7 @@
   ]
  },
  "Centre and radius by completing the square": {
-  "concept": "When the equation is expanded, such as x² + y² + 4x - 6y - 3 = 0, completing the square in both x and y brings it to the standard form.",
+  "concept": "A circle written as x² + y² + 4x - 10y + 19 = 0 hides its centre. Completing the square on x and on y shows it. For x² + 4x, we halve the 4 to get 2, because (x + 2)² = x² + 4x + 4; the extra 4 is subtracted. Doing the same for y gives the form (x - a)² + (y - b)² = r², from which the centre (a, b) and radius r can be read.",
   "when": "Use it when the circle equation is written in expanded form.",
   "rules": [
    "x² + 2px = (x + p)² - p².",
