@@ -623,7 +623,7 @@ function saveExit(){save();location.href='education.html'} $('answer').addEventL
  function unlockAudio(){try{A.src=SILENT;const p=A.play();if(p&&p.then)p.then(()=>A.pause()).catch(()=>{})}catch(e){}}
  document.addEventListener('pointerdown',unlockAudio,{once:true,capture:true});
  document.addEventListener('keydown',unlockAudio,{once:true,capture:true});
- function ttsText(t){let s=String(t);
+ function ttsText(t){let s=window.algSpeak?window.algSpeak(String(t)):String(t);
   s=s.replace(/\bx\^2\b/g,'x squared').replace(/\b([a-z])\^2\b/gi,'$1 squared').replace(/\b([a-z])\^3\b/gi,'$1 cubed').replace(/->|→/g,' so ').replace(/√/g,' square root of ').replace(/π/g,' pi ').replace(/²/g,' squared ').replace(/³/g,' cubed ')
    .replace(/°C/g,' degrees Celsius ').replace(/°/g,' degrees ').replace(/(\d)\s*%/g,'$1 percent ').replace(/£\s*(\d[\d,.]*)/g,'$1 pounds ')
    .replace(/≤|<=/g,' is less than or equal to ').replace(/≥|>=/g,' is greater than or equal to ').replace(/≠/g,' is not equal to ').replace(/±/g,' plus or minus ')
@@ -791,6 +791,58 @@ function saveExit(){save();location.href='education.html'} $('answer').addEventL
   const have=synth.getVoices().some(v=>/^en/i.test(v.lang)&&/premium|enhanced|natural|neural|online|siri/i.test(v.name));
   if(!have)vs.textContent+=' For a more natural voice on iPad: Settings > Accessibility > Spoken Content > Voices > English (UK), then download an Enhanced or Premium voice.'},1800);
 })();
+</script>
+<script>
+/* Algevia: turn written maths into the words a tutor would actually say. Idempotent on plain words. */
+function algSpeak(t){
+ var s=String(t==null?'':t);
+ var sub={'₀':' nought','₁':' one','₂':' two','₃':' three','₄':' four','₅':' five','₆':' six','₇':' seven','₈':' eight','₉':' nine','ₙ':' n'};
+ var sup={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','ⁿ':'n','⁻':'-'};
+ s=s.replace(/\s+/g,' ');
+ /* derivatives and integrals */
+ s=s.replace(/d²y\s*\/\s*dx²/g,' d two y by d x squared ').replace(/d²\s*\/\s*dx²/g,' d two by d x squared ');
+ s=s.replace(/dy\s*\/\s*dx/g,' d y by d x ').replace(/dy\s*\/\s*dt/g,' d y by d t ').replace(/dx\s*\/\s*dt/g,' d x by d t ').replace(/dy\s*\/\s*du/g,' d y by d u ').replace(/du\s*\/\s*dx/g,' d u by d x ').replace(/dv\s*\/\s*dx/g,' d v by d x ').replace(/\bd\s*\/\s*dx\b/g,' d by d x ');
+ s=s.replace(/∫\s*from\s+(-?[\w.]+)\s+to\s+(-?[\w.]+)\s+of/g,' the integral from $1 to $2 of ').replace(/∫ₐᵇ/g,' the integral from a to b of ').replace(/∫/g,' the integral of ');
+ s=s.replace(/\bdx\b/g,' d x ').replace(/\bdy\b/g,' d y ').replace(/\bdt\b/g,' d t ').replace(/\bdu\b/g,' d u ');
+ s=s.replace(/Σ/g,' the sum of ').replace(/Δ/g,' change in ');
+ /* function notation */
+ s=s.replace(/\b([fgh])⁻¹\s*\(/g,' $1 inverse of (').replace(/\b([fgh])(?:''|″)\s*\(/g,' $1 double dash of (').replace(/\b([fgh])['′]\s*\(/g,' $1 dash of (');
+ s=s.replace(/\b(fg|gf)\s*\(/g,function(m,a){return ' '+a[0]+' '+a[1]+' of ('});
+ s=s.replace(/\b([fgh])\s*\(/g,' $1 of (');
+ /* superscripts -> words */
+ s=s.replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻]+)/g,function(m){var d=m.split('').map(function(c){return sup[c]||''}).join('');if(d==='2')return ' squared ';if(d==='3')return ' cubed ';if(d==='-1')return ' inverse ';return ' to the power '+d.replace('-',' minus ')+' '});
+ s=s.replace(/\^\(\s*(-?)(\d+)\s*\/\s*(\d+)\s*\)/g,function(m,n,a,b){var w=(a==='1'&&b==='2')?'one half':(a==='1'&&b==='3')?'one third':(a+' over '+b);return ' to the power '+(n?'minus ':'')+w+' '});
+ s=s.replace(/\^\(\s*(-?)([\w.]+)\s*\)/g,function(m,n,a){return ' to the power '+(n?'minus ':'')+a+' '});
+ s=s.replace(/\^2\b/g,' squared ').replace(/\^3\b/g,' cubed ').replace(/\^(-?)(\w+)/g,function(m,n,a){return ' to the power '+(n?'minus ':'')+a+' '});
+ /* bracket then squared */
+ s=s.replace(/\)\s*squared/g,') all squared ').replace(/\)\s*cubed/g,') all cubed ');
+ s=s.replace(/\bln\b/g,' natural log of ').replace(/\blog_(\d+)\s*\(/g,' log to the base $1 of (').replace(/\blog\s*_(\d+)/g,' log to the base $1 of ');
+ /* subscripts */
+ s=s.replace(/([A-Za-z])_\{?(\w+)\}?/g,'$1 $2').replace(/[₀₁₂₃₄₅₆₇₈₉ₙ]/g,function(c){return sub[c]||''});
+ /* symbols */
+ s=s.replace(/∛/g,' cube root of ').replace(/√/g,' square root of ').replace(/π/g,' pi ').replace(/θ/g,' theta ').replace(/α/g,' alpha ').replace(/∞/g,' infinity ');
+ s=s.replace(/\|([^|]+)\|/g,' the modulus of $1 ');
+ s=s.replace(/⟹|⇒/g,' so ').replace(/⟺/g,' if and only if ').replace(/→|->/g,' goes to ').replace(/≈/g,' is approximately ');
+ s=s.replace(/°C/g,' degrees Celsius ').replace(/°/g,' degrees ').replace(/(\d)\s*%/g,'$1 percent ').replace(/£\s*(\d[\d,.]*)/g,'$1 pounds ');
+ s=s.replace(/≤|<=/g,' is less than or equal to ').replace(/≥|>=/g,' is greater than or equal to ').replace(/≠/g,' is not equal to ').replace(/±/g,' plus or minus ');
+ s=s.replace(/[×·]/g,' times ').replace(/÷/g,' divided by ');
+ /* slash: tight numbers = over, otherwise divided by */
+ s=s.replace(/(\d)\s*\/\s*(\d)/g,'$1 over $2').replace(/([A-Za-z)])\s*\/\s*([\dA-Za-z(])/g,'$1 over $2').replace(/\s\/\s/g,' divided by ').replace(/\//g,' over ');
+ s=s.replace(/\bnCr\b/g,' n C r ').replace(/(\d)C(\d)/g,'$1 C $2');
+ s=s.replace(/\bsin\b\s*-1|\bsin⁻¹/g,' inverse sine ');
+ /* operators */
+ s=s.replace(/[−–]/g,'-');
+ s=s.replace(/(^|[=(,:;]\s*|\b(?:is|to|and|by|equals|be|get|gives|than|from|minus|plus|times|of)\s+)-(?=[\d(a-z])/gi,'$1negative ');
+ s=s.replace(/([\w).])\s*-\s*(?=[\w(\-])/g,'$1 minus ');
+ s=s.replace(/=/g,' equals ').replace(/\+/g,' plus ').replace(/\*/g,' times ');
+ s=s.replace(/>/g,' is greater than ').replace(/</g,' is less than ');
+ s=s.replace(/[\[\]{}]/g,' ').replace(/_/g,' ');
+ return s.replace(/\s+/g,' ').replace(/\s([,.;:?!])/g,'$1').trim();
+}
+
+
+(function(){var U=window.SpeechSynthesisUtterance;if(!U)return;var W=function(t){return new U(algSpeak(t))};W.prototype=U.prototype;window.SpeechSynthesisUtterance=W;})();
+window.algSpeak=algSpeak;
 </script>
 <script src="algevia_adaptive_engine_v48.js"></script>
 <script>
@@ -1404,6 +1456,7 @@ function syncProof(){
  try{
   if(!window.AlgeviaAdaptive||!window.AlgeviaMarking)throw Error('Learning engine missing');
   const data=await AlgeviaAdaptive.loadBank(isAL()?'algevia_alevel_bank_v1.json':'algevia_gcse_question_bank_merged_v3.json');
+  if(isAL()){try{const gr=await fetch('algevia_alevel_gaps_v1.json');if(gr.ok){const g=await gr.json();data.questions=data.questions.concat(g.questions||[]);data.worked_examples=(data.worked_examples||[]).concat(g.worked_examples||[]);}}catch(e){}}
   data.questions.forEach(q=>{if(q.id==='V57-compound_probability_independent-02'){['prompt','worked_solution'].forEach(f=>{if(typeof q[f]==='string')q[f]=q[f].replace(/two reds/g,'two pinks').replace(/\bred\b/g,'pink');});}});
  {const seenP=new Set();bank=data.questions.filter(q=>q.id&&q.area&&q.topic&&q.skill_id&&q.prompt&&q.answer&&fits(q)).filter(q=>{const k=q.prompt.replace(/\s+/g,' ').trim()+'|'+q.answer;if(seenP.has(k))return false;seenP.add(k);return true;});}
   examples=(data.worked_examples||[]).filter(q=>q.skill_id&&q.prompt&&fits(q));
