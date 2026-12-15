@@ -304,7 +304,7 @@ function mathMarkup(raw){
 function renderMathLine(item,boxId){
  const box=$(boxId);if(box.querySelector('.small'))box.innerHTML='';
  const el=document.createElement('div');el.className='stepLine mathLine';
- if(item.math){let formula=document.createElement('div');formula.innerHTML=mathMarkup(item.math);el.appendChild(formula)}
+ if(item.math){let formula=document.createElement('div');formula.innerHTML=mathMarkup(item.math).replace(/\n/g,'<br>');el.appendChild(formula)}
  else {let fallback=document.createElement('div');fallback.textContent=item.speech;el.appendChild(fallback)}
  if(item.why){let note=document.createElement('span');note.className='why';note.textContent=item.why;el.appendChild(note)}
  box.appendChild(el);
