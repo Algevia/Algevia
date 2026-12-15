@@ -299,6 +299,7 @@ function mathMarkup(raw){
  s=s.replace(/\u00b2/g,'__SQUARED__').replace(/\u00b3/g,'__CUBED__').replace(/\u00bd/g,'1/2').replace(/\u00d7/g,' &times; ').replace(/\u00f7/g,' &divide; ').replace(/\u2212/g,' &minus; ').replace(/\u2248/g,' &asymp; ');
  // Escape text first, then introduce the only permitted markup: superscripts.
  s=esc(s).replace(/__SQUARED__/g,'<sup>2</sup>').replace(/__CUBED__/g,'<sup>3</sup>').replace(/&amp;(times|divide|minus|asymp);/g,'&$1;');
+ s=s.replace(/\^\(([^()]+)\)/g,'<sup>$1</sup>').replace(/\^(-?[A-Za-z0-9]+)/g,'<sup>$1</sup>');
  return s;
 }
 function renderMathLine(item,boxId){
