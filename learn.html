@@ -1456,12 +1456,12 @@ function syncProof(){
  try{
   if(!window.AlgeviaAdaptive||!window.AlgeviaMarking)throw Error('Learning engine missing');
   const data=await AlgeviaAdaptive.loadBank(isAL()?'algevia_alevel_bank_v1.json':'algevia_gcse_question_bank_merged_v3.json');
-  if(!isAL()){try{const sr=await fetch('algevia_gcse_steps_v1.json');if(sr.ok){const ov=await sr.json();data.questions.forEach(q=>{const o=ov[q.id];if(o&&o.length){q.steps=o;}});(data.worked_examples||[]).forEach(q=>{const o=ov[q.id];if(o&&o.length){q.steps=o;}});}}catch(e){}}
-  if(isAL()){try{const gr=await fetch('algevia_alevel_gaps_v1.json');if(gr.ok){const g=await gr.json();data.questions=data.questions.concat(g.questions||[]);data.worked_examples=(data.worked_examples||[]).concat(g.worked_examples||[]);}}catch(e){}}
+  if(!isAL()){try{const sr=await fetch('algevia_gcse_steps_v1.json',{cache:'no-store'});if(sr.ok){const ov=await sr.json();data.questions.forEach(q=>{const o=ov[q.id];if(o&&o.length){q.steps=o;}});(data.worked_examples||[]).forEach(q=>{const o=ov[q.id];if(o&&o.length){q.steps=o;}});}}catch(e){}}
+  if(isAL()){try{const gr=await fetch('algevia_alevel_gaps_v1.json',{cache:'no-store'});if(gr.ok){const g=await gr.json();data.questions=data.questions.concat(g.questions||[]);data.worked_examples=(data.worked_examples||[]).concat(g.worked_examples||[]);}}catch(e){}}
   data.questions.forEach(q=>{if(q.id==='V57-compound_probability_independent-02'){['prompt','worked_solution'].forEach(f=>{if(typeof q[f]==='string')q[f]=q[f].replace(/two reds/g,'two pinks').replace(/\bred\b/g,'pink');});}});
  {const seenP=new Set();bank=data.questions.filter(q=>q.id&&q.area&&q.topic&&q.skill_id&&q.prompt&&q.answer&&fits(q)).filter(q=>{const k=q.prompt.replace(/\s+/g,' ').trim()+'|'+q.answer;if(seenP.has(k))return false;seenP.add(k);return true;});}
   examples=(data.worked_examples||[]).filter(q=>q.skill_id&&q.prompt&&fits(q));
-  try{const lr=await fetch(isAL()?'algevia_alevel_lessons_v1.json':'algevia_lessons_v1.json');if(lr.ok)lessons=await lr.json();}catch(e){lessons={};}
+  try{const lr=await fetch(isAL()?'algevia_alevel_lessons_v1.json':'algevia_lessons_v1.json',{cache:'no-store'});if(lr.ok)lessons=await lr.json();}catch(e){lessons={};}
   bankAll=bank;try{paper=localStorage.getItem('algevia_paper')||'';}catch(e){}
   if(paper){bank=bankAll.filter(paperOK);el('paperSel').value=paper;}
   engine=new AlgeviaAdaptive.AdaptiveEngine(bank,grades());
