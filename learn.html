@@ -835,7 +835,8 @@ function algSpeak(t){
  /* operators */
  s=s.replace(/[−–]/g,'-');
  s=s.replace(/(^|[=(,:;]\s*|\b(?:is|to|and|by|equals|be|get|gives|than|from|minus|plus|times|of)\s+)-(?=[\d(a-z])/gi,'$1negative ');
- s=s.replace(/([\w).])\s*-\s*(?=[\w(\-])/g,'$1 minus ');
+ s=s.replace(/\b([A-Za-z0-9]+)-(?!(?:sin|cos|tan|sec|cot|csc|cosec|log|exp|ln)\b)([A-Za-z]{3,})\b/g,'$1 $2');
+s=s.replace(/([\w).])\s*-\s*(?=[\w(\-])/g,'$1 minus ');
  s=s.replace(/=/g,' equals ').replace(/\+/g,' plus ').replace(/\*/g,' times ');
  s=s.replace(/>/g,' is greater than ').replace(/</g,' is less than ');
  s=s.replace(/[\[\]{}]/g,' ').replace(/_/g,' ');
@@ -1457,10 +1458,11 @@ function syncProof(){
 (async function(){
  try{
   if(!window.AlgeviaAdaptive||!window.AlgeviaMarking)throw Error('Learning engine missing');
+  const __gj=u=>fetch(u).then(r=>r.ok?r.json():{}).catch(()=>({}));const __pre=isAL()?Promise.all([1,2,3,4,5,6].map(n=>__gj('algevia_alevel_explain_'+n+'.json')).concat([__gj('algevia_alevel_gaps_v1.json')])):Promise.all([__gj('algevia_gcse_fixes_v1.json'),__gj('algevia_gcse_explain_index.json'),__gj('algevia_gcse_explain_we.json')]);
   const data=await AlgeviaAdaptive.loadBank(isAL()?'algevia_alevel_bank_v1.json':'algevia_gcse_question_bank_merged_v3.json');
-  if(!isAL()){try{const gj=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}));const [fx,idx,we]=await Promise.all([gj('algevia_gcse_fixes_v1.json'),gj('algevia_gcse_explain_index.json'),gj('algevia_gcse_explain_we.json')]);const ap=q=>{const f=fx[q.id];if(f){for(const k in f)q[k]=f[k];}};data.questions.forEach(ap);(data.worked_examples||[]).forEach(ap);(data.worked_examples||[]).forEach(q=>{const o=we[q.id];if(o&&o.spoken&&o.spoken.length){q.spoken=o.spoken;q.steps=o.steps||q.steps;}});const byId=new Map(data.questions.map(q=>[q.id,q]));const loaded={};window.__ensureEx=async function(q){if(!q||(q.spoken&&q.spoken.length))return;const n=idx[q.id];if(!n)return;if(!loaded[n])loaded[n]=fetch('algevia_gcse_explain_'+n+'.json').then(r=>r.ok?r.json():{}).catch(()=>({}));const o=await loaded[n];for(const id in o){const t=byId.get(id);if(t&&!(t.spoken&&t.spoken.length)){t.spoken=o[id].spoken;t.steps=o[id].steps||t.steps;}}};const _t=window.teachQuestion;window.teachQuestion=function(){const a=active;if(!a)return;window.__ensureEx(a).then(()=>_t());};}catch(e){}}
-  if(isAL()){try{const gr=await fetch('algevia_alevel_gaps_v1.json',{cache:'no-store'});if(gr.ok){const g=await gr.json();data.questions=data.questions.concat(g.questions||[]);data.worked_examples=(data.worked_examples||[]).concat(g.worked_examples||[]);}}catch(e){}}
-  if(isAL()){try{const ex={};const rs=await Promise.all([1,2,3,4,5,6].map(n=>fetch('algevia_alevel_explain_'+n+'.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}))));rs.forEach(o=>Object.assign(ex,o));const ap=q=>{const o=ex[q.id];if(o&&o.spoken&&o.spoken.length){q.spoken=o.spoken;q.steps=o.steps||q.steps;}};data.questions.forEach(ap);(data.worked_examples||[]).forEach(ap);}catch(e){}}
+  if(!isAL()){try{const [fx,idx,we]=await __pre;const ap=q=>{const f=fx[q.id];if(f){for(const k in f)q[k]=f[k];}};data.questions.forEach(ap);(data.worked_examples||[]).forEach(ap);(data.worked_examples||[]).forEach(q=>{const o=we[q.id];if(o&&o.spoken&&o.spoken.length){q.spoken=o.spoken;q.steps=o.steps||q.steps;}});const byId=new Map(data.questions.map(q=>[q.id,q]));const loaded={};window.__ensureEx=async function(q){if(!q||(q.spoken&&q.spoken.length))return;const n=idx[q.id];if(!n)return;if(!loaded[n])loaded[n]=fetch('algevia_gcse_explain_'+n+'.json').then(r=>r.ok?r.json():{}).catch(()=>({}));const o=await loaded[n];for(const id in o){const t=byId.get(id);if(t&&!(t.spoken&&t.spoken.length)){t.spoken=o[id].spoken;t.steps=o[id].steps||t.steps;}}};const _t=window.teachQuestion;window.teachQuestion=function(){const a=active;if(!a)return;window.__ensureEx(a).then(()=>_t());};}catch(e){}}
+  if(isAL()){try{const g=(await __pre)[6];if(g&&g.questions){data.questions=data.questions.concat(g.questions||[]);data.worked_examples=(data.worked_examples||[]).concat(g.worked_examples||[]);}}catch(e){}}
+  if(isAL()){try{const ex={};const rs=(await __pre).slice(0,6);rs.forEach(o=>Object.assign(ex,o));const ap=q=>{const o=ex[q.id];if(o&&o.spoken&&o.spoken.length){q.spoken=o.spoken;q.steps=o.steps||q.steps;}};data.questions.forEach(ap);(data.worked_examples||[]).forEach(ap);}catch(e){}}
   data.questions.forEach(q=>{if(q.id==='V57-compound_probability_independent-02'){['prompt','worked_solution'].forEach(f=>{if(typeof q[f]==='string')q[f]=q[f].replace(/two reds/g,'two pinks').replace(/\bred\b/g,'pink');});}});
  {const seenP=new Set();bank=data.questions.filter(q=>q.id&&q.area&&q.topic&&q.skill_id&&q.prompt&&q.answer&&fits(q)).filter(q=>{const k=q.prompt.replace(/\s+/g,' ').trim()+'|'+q.answer;if(seenP.has(k))return false;seenP.add(k);return true;});}
   examples=(data.worked_examples||[]).filter(q=>q.skill_id&&q.prompt&&fits(q));
@@ -1476,7 +1478,7 @@ function syncProof(){
   el('targetSelect').addEventListener('change',()=>setTimeout(choose,0));
   (isAL()?[3,4,5,6,7,8]:[1,2,3,4,5,6,7,8,9]).forEach(g=>el('startGrade').add(new Option(gtxt(g),g)));
   el('startGrade').onchange=()=>{startOverride=Number(el('startGrade').value)||0;choose();};
- }catch(e){el('feedback').style.display='block';el('feedback').textContent='Question bank could not load: '+e.message+'. The original lesson remains available.';}
+ }catch(e){el('feedback').style.display='block';el('feedback').textContent='Question bank could not load: '+e.message+'. The original lesson remains available.';try{const bn=document.createElement('div');bn.style.cssText='background:#fee2e2;border:2px solid #b91c1c;color:#7f1d1d;padding:12px 14px;border-radius:10px;margin:10px 0;font-weight:600';bn.textContent='The question bank did not load ('+(isAL()?'algevia_alevel_bank_v1.json':'algevia_gcse_question_bank_merged_v3.json')+'): '+e.message+'. The question shown below is only a built-in sample. Refresh the page; if this repeats, send this message to support.';const pb=document.querySelector('.practiceBoard');if(pb&&pb.parentNode)pb.parentNode.insertBefore(bn,pb);}catch(_){}}
 })();
 })();
 </script></body></html>
