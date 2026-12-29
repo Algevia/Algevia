@@ -193,7 +193,11 @@ function unitRegex(u) {
   if (u === '°C') return /\s*(?:°\s*c|º\s*c|degrees?\s*c(?:elsius)?|deg\s*c|c)\.?$/i;
   if (u === '%') return /\s*(?:%|percent|per\s*cent)\.?$/i;
   if (u === 'km/h') return /\s*(?:km\s*\/\s*h|kmh|kph|km\s*\/\s*hr|km per hour|kilometres? per hour)\.?$/i;
-  if (u === 'm/s') return /\s*(?:m\s*\/\s*s|mps|metres? per second|meters? per second)\.?$/i;
+  if (u === 'm/s') return /\s*(?:m\s*\/\s*s|m\s*s\s*(?:\^\s*)?(?:⁻¹|-1|−1)|mps|metres? per second|meters? per second)\.?$/i;
+  if (u === 'm/s²') return /\s*(?:m\s*\/\s*s\s*(?:²|\^2|2)|m\s*s\s*(?:\^\s*)?(?:⁻²|-2|−2)|metres? per second(?: squared)?|meters? per second(?: squared)?)\.?$/i;
+  if (u === 'N') return /\s*(?:N|newtons?)\.?$/i;
+  if (u === 's') return /\s*(?:s|secs?|seconds?)\.?$/i;
+  if (u === 'kg m/s') return /\s*(?:kg\s*m\s*\/\s*s|kg\s*m\s*s\s*(?:\^\s*)?(?:⁻¹|-1|−1)|Ns|N\s*s)\.?$/i;
   if (u === 'cm') return /\s*(?:cm|centimet(?:re|er)s?)\.?$/i;
   if (u === 'm') return /\s*(?:m|met(?:re|er)s?)\.?$/i;
   if (u === 'km') return /\s*(?:km|kilomet(?:re|er)s?)\.?$/i;
