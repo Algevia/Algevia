@@ -185,9 +185,41 @@ function ineq(s) {
 }
 function stripUnits(s) { return norm(s).replace(/(cm|mm|km|kg|ml|mph|m)?(\^[23])?$/, ''); }
 
+/* ---- units: the student may write the unit given in q.answer_unit (cm², £, °C, km/h ...) ---- */
+function unitRegex(u) {
+  var e = String(u).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  e = e.replace(/²/g, '(?:²|\\^2|2)').replace(/³/g, '(?:³|\\^3|3)').replace(/\//g, '\\s*(?:/|per)\\s*');
+  if (u === '°') return /\s*(?:°|degrees?|deg)\.?$/i;
+  if (u === '°C') return /\s*(?:°\s*c|º\s*c|degrees?\s*c(?:elsius)?|deg\s*c|c)\.?$/i;
+  if (u === '%') return /\s*(?:%|percent|per\s*cent)\.?$/i;
+  if (u === 'km/h') return /\s*(?:km\s*\/\s*h|kmh|kph|km\s*\/\s*hr|km per hour|kilometres? per hour)\.?$/i;
+  if (u === 'm/s') return /\s*(?:m\s*\/\s*s|mps|metres? per second|meters? per second)\.?$/i;
+  if (u === 'cm') return /\s*(?:cm|centimet(?:re|er)s?)\.?$/i;
+  if (u === 'm') return /\s*(?:m|met(?:re|er)s?)\.?$/i;
+  if (u === 'km') return /\s*(?:km|kilomet(?:re|er)s?)\.?$/i;
+  if (u === 'mm') return /\s*(?:mm|millimet(?:re|er)s?)\.?$/i;
+  if (u === 'kg') return /\s*(?:kg|kilograms?|kilos?)\.?$/i;
+  if (u === 'g') return /\s*(?:g|grams?)\.?$/i;
+  if (u === 'cm²') return /\s*(?:cm\s*(?:²|\^2|2)|sq\.?\s*cm|square\s*cm|square\s*centimet(?:re|er)s?)\.?$/i;
+  if (u === 'm²') return /\s*(?:m\s*(?:²|\^2|2)|sq\.?\s*m|square\s*met(?:re|er)s?)\.?$/i;
+  if (u === 'cm³') return /\s*(?:cm\s*(?:³|\^3|3)|cc|cubic\s*cm|cubic\s*centimet(?:re|er)s?)\.?$/i;
+  if (u === 'm³') return /\s*(?:m\s*(?:³|\^3|3)|cubic\s*met(?:re|er)s?)\.?$/i;
+  return new RegExp('\\s*(?:' + e + ')s?\\.?$', 'i');
+}
+function stripUnitSuffix(raw, u) {
+  if (!u) return raw;
+  var t = String(raw).trim();
+  if (u === '£' || u === '€' || u === '$') return t.replace(new RegExp('^\\s*\\' + u + '\\s*'), '').replace(/\s*(?:pounds?|gbp)$/i, '');
+  var r = unitRegex(u), m = t.match(r);
+  if (m && m.index > 0 && /[\d)]\s*$/.test(t.slice(0, m.index))) return t.slice(0, m.index).trim();
+  return t;
+}
+function hasUnitMarker(raw) { return !/^[-+−–\s\d.,\/]+$/.test(String(raw).trim()); }
+
 function mark(input, q) {
   var raw = String(input == null ? '' : input).trim();
   if (!raw) return false;
+  if (q.answer_unit) { var sr = stripUnitSuffix(raw, q.answer_unit); if (sr !== raw) return mark(sr, q); }
   var accepts = [q.answer].concat(q.accept || []);
   var ni = norm(raw);
   for (var i = 0; i < accepts.length; i++) if (norm(accepts[i]) === ni) return true;
@@ -247,6 +279,53 @@ function mark(input, q) {
   }
   return false;
 }
-global.AlgeviaMarking = {mark: mark, parseNumber: parseNumber};
+/* ---- diagnose(input, q): a correct-but-incomplete answer. Returns null or {issue:'unit'|'round', msg, speak} ---- */
+var UNIT_WORDS = {'cm':'centimetres','m':'metres','km':'kilometres','mm':'millimetres','cm²':'square centimetres','m²':'square metres','mm²':'square millimetres','cm³':'cubic centimetres','m³':'cubic metres','mm³':'cubic millimetres','km/h':'kilometres per hour','m/s':'metres per second','m/s²':'metres per second squared','m/min':'metres per minute','g':'grams','kg':'kilograms','mg':'milligrams','ml':'millilitres','°':'degrees','°C':'degrees Celsius','%':'percent','£':'pounds','€':'euros','g/cm³':'grams per cubic centimetre','N/m²':'newtons per square metre','N':'newtons'};
+var NUMW = {one:1,two:2,three:3,four:4,five:5,six:6};
+function roundSpec(prompt) {
+  var p = String(prompt || '').toLowerCase().replace(/\s+/g, ' '), m;
+  if ((m = p.match(/(\d+|one|two|three|four|five|six)\s*(?:decimal places?|decimal point|d\.?\s?p\.?)(?![a-z])/))) { var n = NUMW[m[1]] || parseInt(m[1], 10); return {k:'dp', n:n, say: n + ' decimal place' + (n === 1 ? '' : 's')}; }
+  if ((m = p.match(/(\d+|one|two|three|four|five|six)\s*(?:significant figures?|sig\.? figs?|s\.?\s?f\.?)(?![a-z])/))) { var s = NUMW[m[1]] || parseInt(m[1], 10); return {k:'sf', n:s, say: s + ' significant figure' + (s === 1 ? '' : 's')}; }
+  if ((m = p.match(/nearest (whole number|integer|unit|ten|hundred|thousand|\d+)/))) { var w = {'whole number':1,'integer':1,'unit':1,'ten':10,'hundred':100,'thousand':1000}; var v = w[m[1]] || parseInt(m[1], 10); return {k:'near', n:v, say: 'the nearest ' + (v === 1 ? 'whole number' : v)}; }
+  return null;
+}
+function applyRound(x, sp) {
+  if (sp.k === 'dp') { var f = Math.pow(10, sp.n); return Math.round(x * f + (x < 0 ? -1e-9 : 1e-9)) / f; }
+  if (sp.k === 'sf') return Number(x.toPrecision(sp.n));
+  return Math.round(x / sp.n) * sp.n;
+}
+function sameVal(a, b, q) { var tol = (q.answer_tolerance != null) ? q.answer_tolerance : Math.max(1e-9, 1e-9 * Math.abs(b)); return Math.abs(a - b) <= tol + 1e-12; }
+function diagnose(input, q) {
+  try {
+    var raw = String(input == null ? '' : input).trim();
+    if (!raw || !q || q.proof) return null;
+    var kind = q.answer_kind;
+    if (kind !== 'number' && kind !== 'money' && kind !== 'fraction') return null;
+    var target = (typeof q.answer_value === 'number') ? q.answer_value : parseNumber(q.answer);
+    if (isNaN(target)) return null;
+    var okNow = mark(raw, q);
+    var u = q.answer_unit;
+    if (okNow && u && !hasUnitMarker(raw)) {
+      var w = UNIT_WORDS[u] || u;
+      var show = (u === '£' || u === '€') ? 'Your number is right, but money needs the ' + u + ' sign. Put ' + u + ' in front of your answer and submit again.' : 'Your number is right, but your answer needs its unit (' + u + '). Add the unit and submit again.';
+      var say = (u === '£' || u === '€') ? 'Your number is right, but money needs the ' + w.replace(/s$/, '') + ' sign. Put it in front of your answer and submit again.' : 'Your number is right, but your answer needs its unit, ' + w + '. Add the unit and submit again.';
+      return {issue: 'unit', msg: show, speak: say, unit: u};
+    }
+    if (!okNow) {
+      var sp = roundSpec(q.prompt);
+      if (sp) {
+        var x = parseNumber(stripUnitSuffix(raw, u));
+        if (!isNaN(x) && !sameVal(x, target, q)) {
+          var rx = applyRound(x, sp);
+          if (sameVal(rx, target, q) || Math.abs(rx - target) < 1e-9 + Math.abs(target) * 1e-9) {
+            return {issue: 'round', msg: 'Your value is correct but it is not rounded. The question asks for ' + sp.say + '. Round your answer and submit again.', speak: 'Your value is correct, but it is not rounded. The question asks for ' + sp.say + '. Round your answer and submit again.'};
+          }
+        }
+      }
+    }
+  } catch (e) {}
+  return null;
+}
+global.AlgeviaMarking = {mark: mark, parseNumber: parseNumber, diagnose: diagnose};
 if (typeof module !== 'undefined') module.exports = global.AlgeviaMarking;
 })(typeof window !== 'undefined' ? window : globalThis);
