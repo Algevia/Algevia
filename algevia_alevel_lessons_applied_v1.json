@@ -1,0 +1,1056 @@
+{
+ "Stratified sampling": {
+  "concept": "In stratified sampling each group appears in the sample in the same proportion as it appears in the whole population, so we find that proportion and apply it to the sample size.",
+  "when": "Use it when a question is about stratified sampling.",
+  "rules": [
+   "Number from a group = (group size ÷ population) × sample size."
+  ],
+  "method": [
+   "Write the fraction of the population in the group.",
+   "Multiply by the sample size."
+  ],
+  "mistakes": [
+   "Dividing the sample size by the number of groups instead of using the group proportions."
+  ]
+ },
+ "Systematic sampling": {
+  "concept": "In a systematic sample we choose items at a fixed interval, so first we find the interval and then count along from the starting item.",
+  "when": "Use it when a question is about systematic sampling.",
+  "rules": [
+   "Interval = population ÷ sample size; pth item = first + (p − 1) × interval."
+  ],
+  "method": [
+   "Find the sampling interval.",
+   "Find the number of the required item."
+  ],
+  "mistakes": [
+   "Adding the interval p times instead of p − 1 times."
+  ]
+ },
+ "Sampling methods": {
+  "concept": "To name a sampling method we look for the key feature of how the sample is chosen.",
+  "when": "Use it when a question is about sampling methods.",
+  "rules": [
+   "Stratified: proportional groups. Systematic: regular interval. Opportunity: whoever is available. Quota: set numbers per group, not random."
+  ],
+  "method": [
+   "Pick out the key feature.",
+   "Match the feature to the method."
+  ],
+  "mistakes": [
+   "Confusing quota sampling with stratified sampling: stratified uses random selection within groups."
+  ]
+ },
+ "Mean from a grouped table": {
+  "concept": "With grouped data we do not know the exact values, so we use the middle of each class as a stand-in for every value in it.",
+  "when": "Use it when a question is about mean from a grouped table.",
+  "rules": [
+   "Estimated mean = Σ(midpoint × frequency) ÷ Σ(frequency)."
+  ],
+  "method": [
+   "Find the midpoint of each class.",
+   "Multiply each midpoint by its frequency and add.",
+   "Divide by the total frequency."
+  ],
+  "mistakes": [
+   "Dividing Σfx by the number of classes instead of the total frequency."
+  ]
+ },
+ "Variance and standard deviation": {
+  "concept": "We have the totals, so we use the variance formula that needs only n, the sum of x and the sum of x squared.",
+  "when": "Use it when a question is about variance and standard deviation.",
+  "rules": [
+   "Variance = Σx²/n − (Σx/n)²; standard deviation = √variance."
+  ],
+  "method": [
+   "Find the mean.",
+   "Find the variance.",
+   "Take the square root."
+  ],
+  "mistakes": [
+   "Forgetting to square the mean, or leaving the answer as the variance when the standard deviation is asked."
+  ]
+ },
+ "Coding": {
+  "concept": "The key idea for this topic: Coding y = (x − a)/b: mean of x = b × mean of y + a; standard deviation of x = b × standard deviation of y.",
+  "when": "Use it when a question is about coding.",
+  "rules": [
+   "Coding y = (x − a)/b: mean of x = b × mean of y + a; standard deviation of x = b × standard deviation of y."
+  ],
+  "method": [
+   "Find the mean of the coded values.",
+   "Find the standard deviation of y.",
+   "Decide how the coding affects the spread."
+  ],
+  "mistakes": [
+   "Adding the code to the standard deviation as well as the mean."
+  ]
+ },
+ "Combined mean": {
+  "concept": "We cannot just average the two means, because the groups are different sizes. Instead we find the total of each group and combine them.",
+  "when": "Use it when a question is about combined mean.",
+  "rules": [
+   "Combined mean = (n₁m₁ + n₂m₂) ÷ (n₁ + n₂)."
+  ],
+  "method": [
+   "Find the total of each group.",
+   "Add the totals and divide by the total number of values."
+  ],
+  "mistakes": [
+   "Finding the average of the two means when the groups are different sizes."
+  ]
+ },
+ "Outliers": {
+  "concept": "First find the interquartile range, then use it to build the outlier boundary.",
+  "when": "Use it when a question is about outliers.",
+  "rules": [
+   "Outlier boundaries: Q₁ − 1.5 × IQR and Q₃ + 1.5 × IQR."
+  ],
+  "method": [
+   "Find the interquartile range.",
+   "Work out 1.5 × IQR.",
+   "Apply it to the correct quartile."
+  ],
+  "mistakes": [
+   "Adding 1.5 × IQR to Q₁ or subtracting it from Q₃."
+  ]
+ },
+ "Median from a grouped table": {
+  "concept": "The median is the middle value, so we find which class it falls in and then estimate how far through that class it is.",
+  "when": "Use it when a question is about median from a grouped table.",
+  "rules": [
+   "Median ≈ L + ((n/2 − F)/f) × w."
+  ],
+  "method": [
+   "Find the position of the median.",
+   "Find the class containing the median.",
+   "Interpolate within the class."
+  ],
+  "mistakes": [
+   "Using n + 1 ÷ 2 or forgetting to multiply by the class width."
+  ]
+ },
+ "Histograms": {
+  "concept": "In a histogram it is the area of a bar that shows frequency, so the height is proportional to frequency density, not frequency.",
+  "when": "Use it when a question is about histograms.",
+  "rules": [
+   "Frequency density = frequency ÷ class width, and bar area is proportional to frequency."
+  ],
+  "method": [
+   "Find the frequency density of each class.",
+   "Find how many centimetres represent one unit of frequency density.",
+   "Apply the scale to the second class."
+  ],
+  "mistakes": [
+   "Making the bar height proportional to frequency when the class widths differ."
+  ]
+ },
+ "Cumulative frequency": {
+  "concept": "The cumulative frequency tells us how many values are below each boundary. To estimate a number between two boundaries we assume the values are spread evenly.",
+  "when": "Use it when a question is about cumulative frequency.",
+  "rules": [
+   "Estimate = F + ((x − L)/w) × f."
+  ],
+  "method": [
+   "Find the two boundaries on either side of the value.",
+   "Find how far through the class the value is.",
+   "Estimate the cumulative frequency."
+  ],
+  "mistakes": [
+   "Reading the cumulative frequency at the upper boundary instead of interpolating."
+  ]
+ },
+ "Regression line": {
+  "concept": "The regression line y = a + bx passes through the mean point. We find the gradient from Sxy and Sxx, then find the intercept, then predict.",
+  "when": "Use it when a question is about regression line.",
+  "rules": [
+   "b = Sxy/Sxx and a = ȳ − b x̄."
+  ],
+  "method": [
+   "Find the gradient b.",
+   "Find the intercept a.",
+   "Write the line and substitute x."
+  ],
+  "mistakes": [
+   "Dividing Sxy by Syy, or using x̄ and ȳ the wrong way round."
+  ]
+ },
+ "Product moment correlation coefficient": {
+  "concept": "The correlation coefficient compares how x and y vary together with how much each varies on its own.",
+  "when": "Use it when a question is about product moment correlation coefficient.",
+  "rules": [
+   "r = Sxy / √(Sxx Syy), −1 ≤ r ≤ 1."
+  ],
+  "method": [
+   "Write the formula.",
+   "Calculate."
+  ],
+  "mistakes": [
+   "Forgetting to square-root the product, which can give a value outside −1 to 1."
+  ]
+ },
+ "Hypothesis test for correlation": {
+  "concept": "In a test for correlation we compare the sample correlation coefficient with the critical value for that sample size, paying attention to the direction of the test.",
+  "when": "Use it when a question is about hypothesis test for correlation.",
+  "rules": [
+   "Reject H₀ if r lies in the critical region in the direction of H₁."
+  ],
+  "method": [
+   "State the direction of the test.",
+   "Compare r with the critical value.",
+   "State the conclusion."
+  ],
+  "mistakes": [
+   "Rejecting H₀ because |r| is big even though the sign is opposite to H₁."
+  ]
+ },
+ "Addition rule and Venn diagrams": {
+  "concept": "We use the addition rule for two events, remembering that the overlap would otherwise be counted twice.",
+  "when": "Use it when a question is about addition rule and Venn diagrams.",
+  "rules": [
+   "P(A ∪ B) = P(A) + P(B) − P(A ∩ B).",
+   "P(A ∩ B′) = P(A) − P(A ∩ B)."
+  ],
+  "method": [
+   "Write the addition rule.",
+   "Rearrange for P(A ∩ B)."
+  ],
+  "mistakes": [
+   "Adding P(A) and P(B) without subtracting the overlap."
+  ]
+ },
+ "Independent events": {
+  "concept": "Independent events do not affect each other, so we can multiply their probabilities for both happening.",
+  "when": "Use it when a question is about independent events.",
+  "rules": [
+   "Independent ⇔ P(A ∩ B) = P(A) × P(B)."
+  ],
+  "method": [
+   "Work out P(A) × P(B).",
+   "Compare with P(A ∩ B)."
+  ],
+  "mistakes": [
+   "Confusing independent with mutually exclusive.",
+   "Adding the probabilities of independent events to find P(A ∩ B)."
+  ]
+ },
+ "Conditional probability": {
+  "concept": "'Given that' means we only look at the people in the group we already know about. That group becomes the new total.",
+  "when": "Use it when a question is about conditional probability.",
+  "rules": [
+   "P(A | B) = P(A ∩ B) ÷ P(B)."
+  ],
+  "method": [
+   "Identify the new total.",
+   "Count the favourable outcomes.",
+   "Write the fraction and simplify."
+  ],
+  "mistakes": [
+   "Dividing by the overall total instead of by the size of the given group."
+  ]
+ },
+ "Tree diagrams": {
+  "concept": "Because the first counter is not put back, the probabilities for the second pick change. A tree diagram helps us follow each route.",
+  "when": "Use it when a question is about tree diagrams.",
+  "rules": [
+   "Without replacement, probabilities change on the second branch."
+  ],
+  "method": [
+   "Write the probabilities for each route.",
+   "Combine the routes."
+  ],
+  "mistakes": [
+   "Using the same probabilities on both stages as if the counter were replaced."
+  ]
+ },
+ "Conditional probability with trees": {
+  "concept": "We want the probability of A given B, which means we need P(A and B) divided by P(B). A tree diagram gives us both.",
+  "when": "Use it when a question is about conditional probability with trees.",
+  "rules": [
+   "P(A | B) = P(A ∩ B)/P(B)."
+  ],
+  "method": [
+   "Find P(A ∩ B).",
+   "Find P(B).",
+   "Divide."
+  ],
+  "mistakes": [
+   "Dividing by P(A) instead of by P(B)."
+  ]
+ },
+ "Finding a probability from a distribution": {
+  "concept": "The key idea for this topic: ΣP(X = x) = 1.",
+  "when": "Use it when a question is about finding a probability from a distribution.",
+  "rules": [
+   "ΣP(X = x) = 1."
+  ],
+  "method": [
+   "Write each probability in terms of k.",
+   "Add them and set the total equal to 1.",
+   "Solve for k."
+  ],
+  "mistakes": [
+   "Not adding all the probabilities before setting the total to 1."
+  ]
+ },
+ "Expectation and variance": {
+  "concept": "For a discrete random variable we use weighted averages, with the probabilities as the weights.",
+  "when": "Use it when a question is about expectation and variance.",
+  "rules": [
+   "E(X) = Σ xP(X = x); Var(X) = E(X²) − [E(X)]²."
+  ],
+  "method": [
+   "Find E(X).",
+   "Find E(X²).",
+   "Find the variance."
+  ],
+  "mistakes": [
+   "Squaring the probabilities, or forgetting to subtract the square of the mean."
+  ]
+ },
+ "Discrete uniform distribution": {
+  "concept": "In a discrete uniform distribution every value is equally likely, so there are simple formulae.",
+  "when": "Use it when a question is about discrete uniform distribution.",
+  "rules": [
+   "Discrete uniform on 1..n: P = 1/n, E(X) = (n+1)/2, Var(X) = (n²−1)/12."
+  ],
+  "method": [
+   "Each value has the same probability.",
+   "Count the values bigger than the limit."
+  ],
+  "mistakes": [
+   "Using n² − 1 over 12 for the mean, or dividing by n − 1."
+  ]
+ },
+ "Binomial probabilities": {
+  "concept": "The key idea for this topic: X ~ B(n, p): P(X = r) = ⁿCᵣ pʳ(1 − p)ⁿ⁻ʳ; use P(X ≥ r) = 1 − P(X ≤ r − 1).",
+  "when": "Use it when a question is about binomial probabilities.",
+  "rules": [
+   "X ~ B(n, p): P(X = r) = ⁿCᵣ pʳ(1 − p)ⁿ⁻ʳ; use P(X ≥ r) = 1 − P(X ≤ r − 1)."
+  ],
+  "method": [
+   "Rewrite using the opposite event.",
+   "Subtract from 1.",
+   "Round."
+  ],
+  "mistakes": [
+   "Using P(X ≤ r) when the question says 'less than r', or 1 − P(X ≤ r) for 'at least r'."
+  ]
+ },
+ "Mean and variance of a binomial": {
+  "concept": "A binomial distribution has simple formulae for its mean and variance.",
+  "when": "Use it when a question is about mean and variance of a binomial.",
+  "rules": [
+   "Mean np, variance np(1 − p)."
+  ],
+  "method": [
+   "Find the mean.",
+   "Find the variance.",
+   "Take the square root."
+  ],
+  "mistakes": [
+   "Using np as the variance."
+  ]
+ },
+ "Smallest n for a probability": {
+  "concept": "The easy way to handle 'at least one' is to use the opposite event, which is no successes at all.",
+  "when": "Use it when a question is about smallest n for a probability.",
+  "rules": [
+   "P(at least one) = 1 − (1 − p)ⁿ."
+  ],
+  "method": [
+   "Write the inequality using the opposite event.",
+   "Rearrange.",
+   "Use logarithms.",
+   "Choose the smallest whole number."
+  ],
+  "mistakes": [
+   "Forgetting to reverse the inequality, or not rounding up to a whole number."
+  ]
+ },
+ "Binomial p-value": {
+  "concept": "The p-value is the probability, assuming H₀ is true, of getting a result at least as extreme as the one we saw, in the direction of the alternative hypothesis.",
+  "when": "Use it when a question is about binomial p-value.",
+  "rules": [
+   "Upper tail: P(X ≥ x) = 1 − P(X ≤ x − 1). Lower tail: P(X ≤ x)."
+  ],
+  "method": [
+   "Say what X is under H₀.",
+   "Write the p-value.",
+   "Round."
+  ],
+  "mistakes": [
+   "Using P(X ≤ x) for an upper-tail test, or P(X > x) instead of P(X ≥ x)."
+  ]
+ },
+ "Conclusion of a binomial test": {
+  "concept": "We find the probability of a result as extreme as ours if H₀ were true, and compare it with the significance level.",
+  "when": "Use it when a question is about conclusion of a binomial test.",
+  "rules": [
+   "Reject H₀ if p-value < significance level."
+  ],
+  "method": [
+   "State the distribution under H₀.",
+   "Find the p-value.",
+   "Compare with the significance level.",
+   "Write the conclusion."
+  ],
+  "mistakes": [
+   "Rejecting H₀ when the p-value is larger than the significance level."
+  ]
+ },
+ "Critical regions": {
+  "concept": "The critical region contains the most extreme values, whose total probability is no more than the significance level.",
+  "when": "Use it when a question is about critical regions.",
+  "rules": [
+   "Critical region: the set of values where the tail probability ≤ significance level."
+  ],
+  "method": [
+   "List the tail probabilities.",
+   "State the critical value."
+  ],
+  "mistakes": [
+   "Choosing the value where the tail probability is just over the significance level."
+  ]
+ },
+ "Normal probabilities": {
+  "concept": "Remember that the second number in N(μ, σ²) is the variance, so we square-root it to get the standard deviation before standardising.",
+  "when": "Use it when a question is about normal probabilities.",
+  "rules": [
+   "X ~ N(μ, σ²), z = (x − μ)/σ."
+  ],
+  "method": [
+   "Standardise both values.",
+   "Subtract the probabilities.",
+   "Round."
+  ],
+  "mistakes": [
+   "Using the variance as the standard deviation."
+  ]
+ },
+ "Inverse normal": {
+  "concept": "This time we know the probability and want the value, so we use the inverse normal function.",
+  "when": "Use it when a question is about inverse normal.",
+  "rules": [
+   "x = μ + zσ where P(Z < z) = p."
+  ],
+  "method": [
+   "Find the standard deviation.",
+   "Use the inverse normal function.",
+   "Convert back to X."
+  ],
+  "mistakes": [
+   "Using the variance in place of σ, or mixing up the tails."
+  ]
+ },
+ "Finding σ from a probability": {
+  "concept": "We know the probability, so we find the z-value, and then use z = (x − μ) ÷ σ to solve for the unknown σ.",
+  "when": "Use it when a question is about finding σ from a probability.",
+  "rules": [
+   "z = (x − μ)/σ rearranged for the unknown."
+  ],
+  "method": [
+   "Find the z-value.",
+   "Write the standardising equation.",
+   "Solve for σ."
+  ],
+  "mistakes": [
+   "Treating σ² as σ."
+  ]
+ },
+ "Finding μ and σ": {
+  "concept": "We have two unknowns, μ and σ, and two probabilities. Each probability gives an equation, and we solve them together.",
+  "when": "Use it when a question is about finding μ and σ.",
+  "rules": [
+   "x = μ + zσ gives simultaneous equations for μ and σ."
+  ],
+  "method": [
+   "Find the two z-values.",
+   "Write two equations.",
+   "Subtract to find σ.",
+   "Substitute to find μ."
+  ],
+  "mistakes": [
+   "Using the same z-value for both probabilities."
+  ]
+ },
+ "Distribution of the sample mean": {
+  "concept": "The mean of a sample is less spread out than a single value. Its distribution is normal with the same mean but a smaller variance, σ² divided by n.",
+  "when": "Use it when a question is about distribution of the sample mean.",
+  "rules": [
+   "X̄ ~ N(μ, σ²/n)."
+  ],
+  "method": [
+   "State the distribution of the sample mean.",
+   "Standardise.",
+   "Find the upper-tail probability."
+  ],
+  "mistakes": [
+   "Using σ instead of σ/√n when working with a sample mean."
+  ]
+ },
+ "Test for a normal mean: test statistic": {
+  "concept": "Under H₀, the sample mean is normal with mean μ₀ and standard deviation σ over root n. The test statistic measures how many of those standard deviations our sample mean is from μ₀.",
+  "when": "Use it when a question is about test for a normal mean: test statistic.",
+  "rules": [
+   "z = (x̄ − μ₀)/(σ/√n)."
+  ],
+  "method": [
+   "Find the standard deviation of the sample mean.",
+   "Calculate z."
+  ],
+  "mistakes": [
+   "Dividing by σ rather than σ/√n."
+  ]
+ },
+ "Test for a normal mean: conclusion": {
+  "concept": "We calculate the test statistic and compare it with the critical value.",
+  "when": "Use it when a question is about test for a normal mean: conclusion.",
+  "rules": [
+   "Reject H₀ if z lies in the critical region."
+  ],
+  "method": [
+   "Calculate the test statistic.",
+   "Compare with the critical value.",
+   "Conclude."
+  ],
+  "mistakes": [
+   "Using a two-tailed critical value for a one-tailed test."
+  ]
+ },
+ "Normal approximation to the binomial": {
+  "concept": "When n is large, a binomial distribution is close to a normal one with the same mean and variance. Because binomial values are whole numbers and normal values are continuous, we apply a continuity correction.",
+  "when": "Use it when a question is about normal approximation to the binomial.",
+  "rules": [
+   "B(n, p) ≈ N(np, np(1 − p)); use a continuity correction of 0.5."
+  ],
+  "method": [
+   "Find the mean and variance.",
+   "State the approximating distribution.",
+   "Apply the continuity correction.",
+   "Find the probability."
+  ],
+  "mistakes": [
+   "Forgetting the continuity correction, or using it in the wrong direction."
+  ]
+ },
+ "Converting units of speed": {
+  "concept": "To change km/h into m/s we change kilometres into metres and hours into seconds.",
+  "when": "Use it when a question is about converting units of speed.",
+  "rules": [
+   "m/s × 3.6 = km/h.",
+   "km/h ÷ 3.6 = m/s."
+  ],
+  "method": [
+   "Convert metres to kilometres.",
+   "Convert seconds to hours."
+  ],
+  "mistakes": [
+   "Dividing by 3.6 instead of multiplying.",
+   "Dividing by 60 twice or multiplying by 3.6 instead of dividing."
+  ]
+ },
+ "Mass and weight": {
+  "concept": "Weight is the force of gravity on an object, so it is mass times g.",
+  "when": "Use it when a question is about mass and weight.",
+  "rules": [
+   "W = mg.",
+   "m = W/g."
+  ],
+  "method": [
+   "Use weight = mass × g."
+  ],
+  "mistakes": [
+   "Giving the weight in kilograms, or forgetting to multiply by g.",
+   "Multiplying the weight by g instead of dividing."
+  ]
+ },
+ "Velocity-time graphs": {
+  "concept": "A velocity-time graph tells us everything: the gradient is the acceleration and the area underneath is the distance.",
+  "when": "Use it when a question is about velocity-time graphs.",
+  "rules": [
+   "Acceleration = gradient of the velocity-time graph.",
+   "Average speed = total distance ÷ total time.",
+   "Distance travelled = area under the velocity-time graph."
+  ],
+  "method": [
+   "Find the total distance.",
+   "Find the total time.",
+   "Divide."
+  ],
+  "mistakes": [
+   "Using the whole time multiplied by the top speed, which ignores the speeding-up and slowing-down stages."
+  ]
+ },
+ "SUVAT equations": {
+  "concept": "This is a constant acceleration problem, so we list what we know, find the unknown, and choose the equation that links them.",
+  "when": "Use it when a question is about sUVAT equations.",
+  "rules": [
+   "v = u + at, s = ut + ½at², v² = u² + 2as, s = ½(u + v)t."
+  ],
+  "method": [
+   "List the variables.",
+   "Choose the equation that has no unwanted variable.",
+   "Substitute and solve."
+  ],
+  "mistakes": [
+   "Choosing an equation that contains a variable you do not know."
+  ]
+ },
+ "Vertical motion under gravity": {
+  "concept": "We pick a positive direction, write the variables we know, and choose the matching equation.",
+  "when": "Use it when a question is about vertical motion under gravity.",
+  "rules": [
+   "Constant acceleration with a = ±9.8.",
+   "Vertical motion under gravity: a = −9.8 (up positive); v = 0 at the top."
+  ],
+  "method": [
+   "List the variables, taking down as positive.",
+   "Use v² = u² + 2as."
+  ],
+  "mistakes": [
+   "Using the wrong sign for g after choosing the positive direction.",
+   "Using a = +9.8 for upward motion, or forgetting v = 0 at the highest point."
+  ]
+ },
+ "Particle at rest": {
+  "concept": "The key idea for this topic: At rest: v = 0.",
+  "when": "Use it when a question is about particle at rest.",
+  "rules": [
+   "At rest: v = 0."
+  ],
+  "method": [
+   "Set the velocity equal to zero.",
+   "Factorise.",
+   "Solve."
+  ],
+  "mistakes": [
+   "Setting a = 0 instead of v = 0."
+  ]
+ },
+ "Differentiating displacement": {
+  "concept": "Velocity is the gradient of the displacement-time graph, so we differentiate.",
+  "when": "Use it when a question is about differentiating displacement.",
+  "rules": [
+   "v = ds/dt, a = dv/dt."
+  ],
+  "method": [
+   "Differentiate the displacement.",
+   "Substitute t = 1."
+  ],
+  "mistakes": [
+   "Substituting t into s instead of into v."
+  ]
+ },
+ "Integrating acceleration": {
+  "concept": "To go from acceleration to velocity we integrate, and we use the starting velocity to find the constant.",
+  "when": "Use it when a question is about integrating acceleration.",
+  "rules": [
+   "v = ∫a dt + c."
+  ],
+  "method": [
+   "Integrate the acceleration.",
+   "Use the initial condition.",
+   "Substitute t = 5."
+  ],
+  "mistakes": [
+   "Leaving out the constant of integration."
+  ]
+ },
+ "Maximum velocity": {
+  "concept": "The velocity is at its greatest when the acceleration is zero.",
+  "when": "Use it when a question is about maximum velocity.",
+  "rules": [
+   "Maximum of v occurs when a = dv/dt = 0."
+  ],
+  "method": [
+   "Find the acceleration.",
+   "Set the acceleration to zero.",
+   "Substitute back into v."
+  ],
+  "mistakes": [
+   "Stopping after finding the time, without finding the maximum value."
+  ]
+ },
+ "Differentiating velocity": {
+  "concept": "Acceleration is the rate of change of velocity, so we differentiate the velocity.",
+  "when": "Use it when a question is about differentiating velocity.",
+  "rules": [
+   "a = dv/dt."
+  ],
+  "method": [
+   "Differentiate the velocity.",
+   "Substitute t = 3."
+  ],
+  "mistakes": [
+   "Substituting before differentiating."
+  ]
+ },
+ "Integrating velocity": {
+  "concept": "Distance is the area under the velocity-time graph, which we find by integrating.",
+  "when": "Use it when a question is about integrating velocity.",
+  "rules": [
+   "Displacement = ∫v dt between limits."
+  ],
+  "method": [
+   "Integrate the velocity.",
+   "Use limits 0 to T."
+  ],
+  "mistakes": [
+   "Differentiating when you should integrate."
+  ]
+ },
+ "Horizontal projection": {
+  "concept": "We treat the horizontal and vertical motion separately. Horizontally the speed is constant; vertically gravity acts.",
+  "when": "Use it when a question is about horizontal projection.",
+  "rules": [
+   "Horizontal: constant velocity. Vertical: constant acceleration g. Time links them."
+  ],
+  "method": [
+   "Find the time to reach the ground.",
+   "Find the vertical speed on landing.",
+   "Combine the components."
+  ],
+  "mistakes": [
+   "Using the horizontal speed in the vertical motion equations."
+  ]
+ },
+ "Projectiles at an angle": {
+  "concept": "We resolve the launch velocity into horizontal and vertical parts and treat the two directions separately.",
+  "when": "Use it when a question is about projectiles at an angle.",
+  "rules": [
+   "Components: u cos θ and u sin θ; time of flight 2u sin θ ÷ g."
+  ],
+  "method": [
+   "Resolve the velocity.",
+   "Find the time of flight.",
+   "Find the range."
+  ],
+  "mistakes": [
+   "Swapping sin and cos or using the full speed in one direction."
+  ]
+ },
+ "Direction of a resultant force": {
+  "concept": "The acceleration points in the same direction as the resultant force, so we find the direction of the resultant.",
+  "when": "Use it when a question is about direction of a resultant force.",
+  "rules": [
+   "Direction of resultant: tan α = |y|/|x|, adjusted for quadrant."
+  ],
+  "method": [
+   "Add the forces to find the resultant.",
+   "Find the acute angle.",
+   "Find the angle from the positive i direction."
+  ],
+  "mistakes": [
+   "Not adjusting the calculator's angle for the quadrant."
+  ]
+ },
+ "F = ma in one direction": {
+  "concept": "We use Newton's second law and rearrange for the mass.",
+  "when": "Use it when a question is about f = ma in one direction.",
+  "rules": [
+   "F = ma, with F the resultant force.",
+   "D − R = ma.",
+   "F = ma."
+  ],
+  "method": [
+   "Find the resultant force.",
+   "Use Newton's second law."
+  ],
+  "mistakes": [
+   "Using the driving force instead of the resultant force.",
+   "Subtracting the resistance instead of adding it when solving for D.",
+   "Multiplying instead of dividing."
+  ]
+ },
+ "Resultant of forces as vectors": {
+  "concept": "First add the forces to find the resultant, then use Newton's second law.",
+  "when": "Use it when a question is about resultant of forces as vectors.",
+  "rules": [
+   "F = ma applies to the resultant vector."
+  ],
+  "method": [
+   "Add the forces to find the resultant.",
+   "Find the magnitude of the resultant.",
+   "Use F = ma."
+  ],
+  "mistakes": [
+   "Finding the magnitude of each force and adding those."
+  ]
+ },
+ "Forces in equilibrium": {
+  "concept": "Equilibrium means the forces balance, so the total in each direction is zero.",
+  "when": "Use it when a question is about forces in equilibrium.",
+  "rules": [
+   "Equilibrium: resultant force = 0."
+  ],
+  "method": [
+   "Use equilibrium.",
+   "Solve for q."
+  ],
+  "mistakes": [
+   "Not changing the sign when moving the other components across."
+  ]
+ },
+ "Equilibrium with two strings": {
+  "concept": "The particle is in equilibrium, so we resolve horizontally and vertically and set the resultant to zero in each direction.",
+  "when": "Use it when a question is about equilibrium with two strings.",
+  "rules": [
+   "Equilibrium: ΣFx = 0 and ΣFy = 0."
+  ],
+  "method": [
+   "Resolve horizontally.",
+   "Resolve vertically.",
+   "Solve the equations."
+  ],
+  "mistakes": [
+   "Using sin where cos is needed, because the angles are measured from the horizontal."
+  ]
+ },
+ "Towing": {
+  "concept": "We first find the acceleration of the whole system, and then look at the trailer on its own to find the tension.",
+  "when": "Use it when a question is about towing.",
+  "rules": [
+   "Whole system for a; single part for T."
+  ],
+  "method": [
+   "Treat the whole system.",
+   "Consider the trailer alone."
+  ],
+  "mistakes": [
+   "Forgetting the resistance on the trailer in the trailer's equation."
+  ]
+ },
+ "Particles joined over a pulley": {
+  "concept": "We write Newton's second law for each particle separately. The string means they share the same acceleration and the same tension.",
+  "when": "Use it when a question is about particles joined over a pulley.",
+  "rules": [
+   "Connected particles: same acceleration and tension on a light string over a smooth pulley."
+  ],
+  "method": [
+   "Write the equation for the heavier particle.",
+   "Write the equation for the lighter particle.",
+   "Find the acceleration.",
+   "Substitute to find T."
+  ],
+  "mistakes": [
+   "Using the weight of both particles in a single equation without considering each separately."
+  ]
+ },
+ "Particle on a table connected to a hanging particle": {
+  "concept": "We write an equation for each particle and then combine them.",
+  "when": "Use it when a question is about particle on a table connected to a hanging particle.",
+  "rules": [
+   "Same acceleration and tension for both particles."
+  ],
+  "method": [
+   "Write the equation for B.",
+   "Write the equation for A.",
+   "Add the equations.",
+   "Find the tension."
+  ],
+  "mistakes": [
+   "Including the weight of A in the horizontal equation."
+  ]
+ },
+ "Lifts": {
+  "concept": "The lift's floor pushes up on the passenger. Newton's second law links the reaction, the weight and the acceleration.",
+  "when": "Use it when a question is about lifts.",
+  "rules": [
+   "Resultant force = ma with R and mg."
+  ],
+  "method": [
+   "Write Newton's second law for the passenger.",
+   "Solve for R."
+  ],
+  "mistakes": [
+   "Using R = mg whenever the lift is accelerating."
+  ]
+ },
+ "Smooth inclined plane": {
+  "concept": "We find the acceleration along the slope first, then use a constant acceleration equation.",
+  "when": "Use it when a question is about smooth inclined plane.",
+  "rules": [
+   "a = g sin θ; v² = u² + 2as.",
+   "a = g sin θ down a smooth slope."
+  ],
+  "method": [
+   "Find the acceleration down the slope.",
+   "Use v² = u² + 2as."
+  ],
+  "mistakes": [
+   "Using g instead of g sin θ as the acceleration.",
+   "Using cos instead of sin for the component along the slope."
+  ]
+ },
+ "Limiting friction": {
+  "concept": "The least force needed to move it equals the maximum, or limiting, friction.",
+  "when": "Use it when a question is about limiting friction.",
+  "rules": [
+   "Limiting friction F = μR.",
+   "Limiting equilibrium on a slope: μ = tan θ.",
+   "Limiting friction: F = μR."
+  ],
+  "method": [
+   "Resolve perpendicular to the plane.",
+   "Resolve parallel to the plane.",
+   "Use limiting friction."
+  ],
+  "mistakes": [
+   "Using the weight as the friction force.",
+   "Using F = μ mg without resolving.",
+   "Forgetting that R = mg here."
+  ]
+ },
+ "Forces at an angle with friction": {
+  "concept": "The push has a downward part, so it increases the normal reaction. We resolve vertically first, then horizontally.",
+  "when": "Use it when a question is about forces at an angle with friction.",
+  "rules": [
+   "R = mg + P sin α for a downward push."
+  ],
+  "method": [
+   "Resolve vertically.",
+   "Find the friction.",
+   "Resolve horizontally."
+  ],
+  "mistakes": [
+   "Using R = mg when the force is at an angle."
+  ]
+ },
+ "Rough inclined plane": {
+  "concept": "We resolve perpendicular to the slope to find the normal reaction, then use F = μR for friction, then F = ma along the slope.",
+  "when": "Use it when a question is about rough inclined plane.",
+  "rules": [
+   "a = g(sin θ − μ cos θ)."
+  ],
+  "method": [
+   "Resolve perpendicular to the plane.",
+   "Find the friction force.",
+   "Resolve parallel to the plane."
+  ],
+  "mistakes": [
+   "Using R = mg on a slope."
+  ]
+ },
+ "Beams on supports": {
+  "concept": "The beam is in equilibrium, so the moments about any point balance and the vertical forces balance.",
+  "when": "Use it when a question is about beams on supports.",
+  "rules": [
+   "Equilibrium: ΣF = 0 and Σ moments = 0.",
+   "Σ moments = 0 about a support."
+  ],
+  "method": [
+   "Take moments about A.",
+   "Resolve vertically."
+  ],
+  "mistakes": [
+   "Putting the weight of the beam at the end instead of the midpoint.",
+   "Measuring distances from the end A instead of from the support."
+  ]
+ },
+ "Tilting": {
+  "concept": "When a beam is about to tilt about a support, the reaction at the other support becomes zero.",
+  "when": "Use it when a question is about tilting.",
+  "rules": [
+   "About to tilt: the other reaction is zero."
+  ],
+  "method": [
+   "Use the tilting condition.",
+   "Take moments about C."
+  ],
+  "mistakes": [
+   "Keeping both reactions in the equation."
+  ]
+ },
+ "Ladders": {
+  "concept": "A ladder problem uses three things: the vertical balance, the horizontal balance, and moments about the foot.",
+  "when": "Use it when a question is about ladders.",
+  "rules": [
+   "Ladder: F = S, R = mg and moments about the foot."
+  ],
+  "method": [
+   "Resolve vertically.",
+   "Resolve horizontally.",
+   "Take moments about the foot of the ladder.",
+   "Complete."
+  ],
+  "mistakes": [
+   "Putting friction at the wall, which is smooth."
+  ]
+ },
+ "Position vectors": {
+  "concept": "We use r = r₀ + vt to find the position, then find its distance from the origin.",
+  "when": "Use it when a question is about position vectors.",
+  "rules": [
+   "Component form: x = x₀ + vₓt.",
+   "r = r₀ + vt."
+  ],
+  "method": [
+   "Write the i component of the position.",
+   "Set it equal to the target and solve."
+  ],
+  "mistakes": [
+   "Using the speed instead of the i component of velocity.",
+   "Forgetting the starting position."
+  ]
+ },
+ "Differentiating a position vector": {
+  "concept": "We differentiate twice: once for velocity, and once more for acceleration.",
+  "when": "Use it when a question is about differentiating a position vector.",
+  "rules": [
+   "a = dv/dt = d²r/dt².",
+   "v = dr/dt; speed = |v|."
+  ],
+  "method": [
+   "Differentiate to find the velocity.",
+   "Differentiate again for the acceleration.",
+   "Substitute t = 2 and find the magnitude."
+  ],
+  "mistakes": [
+   "Substituting t before differentiating.",
+   "Finding the magnitude of r instead of v."
+  ]
+ },
+ "Two particles meeting": {
+  "concept": "They collide when their position vectors are equal, so we equate the i parts (and check the j parts).",
+  "when": "Use it when a question is about two particles meeting.",
+  "rules": [
+   "Meeting: r_A = r_B at the same t."
+  ],
+  "method": [
+   "Write both position vectors.",
+   "Equate a component.",
+   "Check the other component."
+  ],
+  "mistakes": [
+   "Using different times for the two particles."
+  ]
+ },
+ "Speed from a velocity vector": {
+  "concept": "The speed is the size of the velocity vector, so we use Pythagoras.",
+  "when": "Use it when a question is about speed from a velocity vector.",
+  "rules": [
+   "Speed = |v| = √(x² + y²)."
+  ],
+  "method": [
+   "Find the magnitude."
+  ],
+  "mistakes": [
+   "Adding the components instead of using Pythagoras."
+  ]
+ },
+ "Direction of a velocity vector": {
+  "concept": "The direction is found from the components using tan.",
+  "when": "Use it when a question is about direction of a velocity vector.",
+  "rules": [
+   "θ = tan⁻¹(vy/vx)."
+  ],
+  "method": [
+   "Draw a right-angled triangle.",
+   "Find the angle."
+  ],
+  "mistakes": [
+   "Dividing the components the wrong way round."
+  ]
+ }
+}
